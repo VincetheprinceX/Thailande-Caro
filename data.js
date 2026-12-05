@@ -11,6 +11,11 @@ const TRIP = {
   titre: "Thaïlande décembre 2026",
   sousTitre: "Notre carnet de voyage",
   // Bandeau affiché en haut des pages tant que le programme n'est pas complet (mettre "" pour le retirer)
+  // Rappels affichés en haut de toutes les pages entre "du" et "au" (inclus).
+  // tache : titre d'une tâche de aFaire ; quand elle passe à fait: true, le rappel disparaît.
+  rappels: [
+    { du: "2026-12-01", au: "2026-12-10", texte: "🛂 Le 8 décembre : remplir la carte d'arrivée TDAC, une par personne", tache: "Carte d'arrivée en ligne (TDAC)" },
+  ],
   bandeau: "Programme en cours de préparation : les transferts et les excursions ne sont pas encore réservés (voir l'onglet À faire).",
 
   debut: "2026-12-10",
@@ -176,7 +181,9 @@ const TRIP = {
 
   // Choses à faire avant ou pendant le voyage
   aFaire: [
-    { icone: "🛂", date: "2026-12-08", titre: "Carte d'arrivée en ligne (TDAC)", detail: "Obligatoire pour entrer en Thaïlande : un formulaire par personne, à remplir dans les 3 jours avant l'arrivée (à partir du 8 déc.). Gratuit, uniquement sur le site officiel tdac.immigration.go.th : attention aux faux sites payants. Garder le QR code sur le téléphone." },
+    { icone: "🛂", date: "2026-12-08", titre: "Carte d'arrivée en ligne (TDAC)", detail: "À faire le 8 décembre : obligatoire pour entrer en Thaïlande, un formulaire par personne, accepté seulement dans les 3 jours avant l'arrivée (pas avant le 8 déc.). Gratuit, uniquement sur le site officiel tdac.immigration.go.th : attention aux faux sites payants. Pour remplir : Nationality → « FRA : FRENCH » ; Country of Residence → « FRA : FRENCH REPUBLIC » ; City/State of Residence → la région où l'on habite. Garder le QR code reçu sur le téléphone." },
+    { icone: "🏦", date: "2026-12-07", titre: "Prévenir la banque du voyage à l'étranger", detail: "Signaler le séjour en Thaïlande du 10 au 20 déc. (dans l'appli ou auprès du conseiller) pour éviter un blocage de carte. En profiter pour vérifier les plafonds de paiement et de retrait à l'étranger, et les frais par retrait." },
+    { icone: "📱", date: "2026-12-08", titre: "Prendre un forfait téléphone pour la Thaïlande", detail: "La Thaïlande est hors de l'Union européenne : sans option, l'internet mobile coûte très cher. Au choix : option internationale chez son opérateur, eSIM à installer avant le départ, ou carte SIM thaïe à l'aéroport de Phuket (passeport demandé). Vérifier avant que le téléphone accepte les eSIM ou une autre carte SIM." },
     { icone: "✈️", date: "2026-12-09", titre: "Enregistrement en ligne Air France", detail: "Vol AF156 du 10 déc. : ouvert 30 h avant le vol (le 9 vers 10:00), sur airfrance.fr ou l'appli. Choisir les sièges." },
     { icone: "🚐", date: "2026-12-11", titre: "Réserver le transfert aéroport de Phuket → Khao Sok", detail: "Minivan privé pour 4 avec les bagages, prise en charge à l'aéroport après le vol AF156 (atterrissage 09:25). Demander au Magical Mountain View Resort ou passer par une agence de transferts." },
     { icone: "🛶", date: "2026-12-12", titre: "Réserver l'excursion du lac Cheow Lan", detail: "Excursion à la journée avec prise en charge à l'hôtel : demander au Magical Mountain View Resort." },
@@ -266,6 +273,9 @@ const TRIP = {
         { titre: "Argent", lignes: ["Frais fixes à chaque retrait (environ 220 THB) : retirer de grosses sommes d'un coup", "Garder du liquide pour les bateaux, taxis et petits restaurants", "Négocier dans les marchés", "Pourboire apprécié mais pas obligatoire"] },
         { titre: "Météo en décembre", lignes: ["Saison sèche sur la mer d'Andaman : soleil, mer calme et claire", "Environ 25 à 32 °C", "Soleil très fort : crème solaire et chapeau, même par temps voilé"] },
         { titre: "Savoir-vivre", lignes: ["Épaules et genoux couverts dans les temples", "Koh Yao Yai est une île surtout musulmane : tenue correcte en dehors de la plage, alcool discret", "Ne jamais critiquer la famille royale", "Ne pas toucher la tête des gens"] },
+        { titre: "Spécialités à goûter", lignes: ["Pad thaï : nouilles de riz sautées, crevettes ou poulet, cacahuètes", "Tom yum goong : soupe épicée et acidulée aux crevettes, citronnelle et galanga", "Massaman : curry doux aux cacahuètes et pommes de terre, d'origine musulmane, très présent dans le Sud", "Gaeng som et curry jaune du Sud (gaeng lueang) : au poisson, très relevés", "Som tam : salade de papaye verte (demander « mai phet » pour moins épicé)", "Poisson et fruits de mer grillés au bord de l'eau, à Railay et Koh Yao Yai", "Khao niao mamuang : riz gluant à la mangue et au lait de coco"] },
+        { titre: "Spécialités de Phuket", lignes: ["Mee hokkien : nouilles jaunes sautées aux fruits de mer", "Moo hong : porc braisé au poivre noir et à la sauce soja", "Khanom jeen : vermicelles de riz servis avec un curry, souvent au petit-déjeuner", "Ananas de Phuket, petit et très sucré"] },
+        { titre: "À boire et en dessert", lignes: ["Noix de coco fraîche, à boire à la paille", "Cha yen : thé glacé au lait, orange vif", "Shakes de fruits frais : mangue, ananas, fruit de la passion", "Roti : crêpe à la banane et au lait concentré, sur les stands de rue", "Sur Koh Yao Yai, île surtout musulmane : cuisine halal, peu de porc et d'alcool"] },
         { titre: "Santé", lignes: ["Boire de l'eau en bouteille", "Anti-moustique, surtout à Khao Sok le soir", "Bien s'hydrater avec la chaleur"] },
       ],
       phrases: [

@@ -91,13 +91,45 @@
     t ? `<a class="chip" href="https://wa.me/${esc(String(t).replace(/\D/g, ""))}" target="_blank" rel="noopener">💬 WhatsApp</a>` : "";
   const notice = () => (T.bandeau ? `<div class="notice">${esc(T.bandeau)}</div>` : "");
 
-  const activite = (a) => `
+  // ---------- Rappels en haut de l'app ----------
+  const rappelHTML = () => {
+    const t = todayISO();
+    const faits = new Set((T.aFaire || []).filter((x) => x.fait).map((x) => x.titre));
+    return (T.rappels || [])
+      .filter((r) => t >= r.du && t <= r.au && !faits.has(r.tache))
+      .map((r) => `<a class="rappel" href="#/afaire">${esc(r.texte)}<span aria-hidden="true">→</span></a>`).join("");
+  };
+
+  // ---------- Avis (aimé / pas aimé + commentaire) ----------
+  // Gardés sur ce téléphone seulement (localStorage), à partager avec le bouton de l'onglet Infos.
+  const AVIS_KEY = "carnet-thailande-avis";
+  const avisTous = () => { try { return JSON.parse(localStorage.getItem(AVIS_KEY)) || {}; } catch { return {}; } };
+  const avisMaj = (id, champ, val) => {
+    const all = avisTous(), v = { ...(all[id] || {}), [champ]: val };
+    if (!v.note && !v.com) delete all[id]; else all[id] = v;
+    try { localStorage.setItem(AVIS_KEY, JSON.stringify(all)); } catch { /* stockage indisponible */ }
+  };
+  const SANS_AVIS = new Set(["vol", "transport", "train", "bagages"]);
+  const avisHTML = (date, a) => {
+    if (!date || SANS_AVIS.has(a.type) || date > todayISO()) return "";
+    const id = `${date}|${a.titre}`, v = avisTous()[id] || {};
+    const btn = (note, label) =>
+      `<button type="button" class="avis-btn${v.note === note ? " on" : ""}" data-note="${note}" aria-pressed="${v.note === note}">${label}</button>`;
+    return `
+      <div class="avis${v.note || v.com ? " ouvert" : ""}" data-avis="${esc(id)}">
+        <div class="avis-row">${btn("oui", "👍 Aimé")}${btn("non", "👎 Pas aimé")}<button type="button" class="avis-btn" data-com-open aria-label="Ajouter un commentaire">💬</button></div>
+        <textarea class="avis-com" rows="2" placeholder="Un commentaire ?">${esc(v.com || "")}</textarea>
+      </div>`;
+  };
+
+  const activite = (a, date) => `
     <li class="tl-item">
       <div class="tl-time">${esc(a.heure || "")}</div>
       <div class="tl-dot" aria-hidden="true">${TYPE_ICON[a.type] || TYPE_ICON.autre}</div>
       <div class="tl-body">
         <div class="tl-title">${esc(a.titre)}</div>
         ${a.note ? `<div class="tl-note">${esc(a.note)}</div>` : ""}
+        ${avisHTML(date, a)}
       </div>
     </li>`;
 
@@ -441,7 +473,7 @@
     const titre = jour?.titre || (e ? `Journée libre à ${e.ville.split(" · ").pop()}` : "Journée libre");
     const body = jour?.activites?.length
       ? `<p class="tz-note">🕐 Toutes les heures sont en heure locale${jour.activites.some((a) => a.type === "vol") ? ", celle de l'aéroport concerné" : ""}</p>
-         <ol class="timeline">${jour.activites.map(activite).join("")}</ol>`
+         <ol class="timeline">${jour.activites.map((a) => activite(a, jour.date)).join("")}</ol>`
       : `<div class="empty-day">🌴<p>Rien de prévu pour l'instant.<br>Profitez !</p></div>`;
     const jj = journalDe(sel);
     const notreJournee = jj ? `
@@ -607,6 +639,13 @@
             </div>`).join("")}
         </div>
 
+        ${avisListe().length ? `
+        <div class="section-head"><h2>⭐ Mes avis</h2><span class="muted small">sur ce téléphone</span></div>
+        <div class="card">
+          <ul class="plain avis-liste">${avisListe().map((a) => `<li><span>${a.note === "oui" ? "👍" : a.note === "non" ? "👎" : "💬"}</span><span><b>${esc(a.titre)}</b> <span class="muted small">${fmtShort(a.date)}</span>${a.com ? `<br><span class="muted">« ${esc(a.com)} »</span>` : ""}</span></li>`).join("")}</ul>
+          <button type="button" class="chip" data-partager-avis>📤 Partager mes avis</button>
+        </div>` : ""}
+
         ${P.phrases?.length ? `
         <div class="section-head"><h2>💬 Phrases utiles</h2></div>
         <div class="card">
@@ -724,7 +763,7 @@
 
     // Quitter la page pendant que le fond de carte charge encore fait lever une AbortError sans conséquence
     if (carte) { try { carte.remove(); } catch (e) {} carte = null; }
-    app.innerHTML = ROUTES[page](param);
+    app.innerHTML = rappelHTML() + ROUTES[page](param);
     if (page === "accueil") initCarte();
     if (page === "carte") initCarte({ plein: true, focusDate: /^\d{4}-\d{2}-\d{2}$/.test(param || "") ? param : null, focusIdx: param2 != null && param2 !== "" ? Number(param2) : null });
     app.dataset.page = page;
@@ -772,6 +811,19 @@
       else render();
     }));
   app.addEventListener("click", (e) => {
+    const av = e.target.closest("[data-avis] button");
+    if (av) {
+      const box = av.closest("[data-avis]");
+      box.classList.add("ouvert");
+      if (av.dataset.comOpen != null) { box.querySelector("textarea").focus(); return; }
+      const deja = av.classList.contains("on");
+      box.querySelectorAll("[data-note]").forEach((b) => { b.classList.remove("on"); b.setAttribute("aria-pressed", "false"); });
+      if (!deja) { av.classList.add("on"); av.setAttribute("aria-pressed", "true"); }
+      avisMaj(box.dataset.avis, "note", deja ? "" : av.dataset.note);
+      return;
+    }
+    const partager = e.target.closest("[data-partager-avis]");
+    if (partager) { partagerAvis(partager); return; }
     const ph = e.target.closest("[data-lb]");
     if (ph) { lbOpen(ph.dataset.lb, Number(ph.dataset.i)); return; }
     const b = e.target.closest("[data-goto]");
@@ -779,6 +831,24 @@
     setPays(b.dataset.goto);
     location.hash = "#/programme";
   });
+
+  app.addEventListener("input", (e) => {
+    const box = e.target.closest(".avis-com") && e.target.closest("[data-avis]");
+    if (box) avisMaj(box.dataset.avis, "com", e.target.value.trim());
+  });
+
+  // Texte de tous les avis, partagé (WhatsApp, SMS, e-mail…) ou copié
+  const avisListe = () => Object.entries(avisTous())
+    .map(([id, v]) => { const [date, titre] = id.split("|"); return { date, titre, ...v }; })
+    .sort((a, b) => a.date.localeCompare(b.date));
+  async function partagerAvis(btn) {
+    const texte = `Nos avis · ${T.titre}\n\n` + avisListe().map((a) =>
+      `${fmtDate(a.date, { weekday: "short", day: "numeric", month: "short" })} · ${a.titre}${a.note === "oui" ? " 👍" : a.note === "non" ? " 👎" : ""}${a.com ? `\n   « ${a.com} »` : ""}`).join("\n");
+    try {
+      if (navigator.share) await navigator.share({ text: texte });
+      else { await navigator.clipboard.writeText(texte); btn.textContent = "✅ Copié"; }
+    } catch { /* partage annulé */ }
+  }
 
   // Horloge du pays affiché
   const timeIn = (tz) => new Date().toLocaleTimeString("fr-FR", { timeZone: tz, hour: "2-digit", minute: "2-digit" });

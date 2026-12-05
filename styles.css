@@ -478,3 +478,26 @@ body.lb-open { overflow: hidden; }
 @media (prefers-color-scheme: dark) {
   .map.raster .leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) brightness(.9) contrast(.9) saturate(.7); }
 }
+
+/* ===== Rappel en haut de page ===== */
+.rappel {
+  display: flex; justify-content: space-between; align-items: center; gap: 10px;
+  padding: 10px 16px; background: var(--accent-2); color: #241a00;
+  font-weight: 600; font-size: .9rem; text-decoration: none;
+}
+
+/* ===== Avis ===== */
+.avis { margin-top: 8px; }
+.avis-row { display: flex; gap: 6px; flex-wrap: wrap; }
+.avis-btn {
+  font: inherit; font-size: .8rem; padding: 4px 10px; border-radius: 999px; cursor: pointer;
+  background: var(--bg); color: var(--text); border: 1px solid var(--line);
+}
+.avis-btn.on { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 600; }
+.avis-com {
+  display: none; width: 100%; box-sizing: border-box; margin-top: 6px; padding: 6px 8px;
+  font: inherit; font-size: .88rem; border: 1px solid var(--line); border-radius: 10px;
+  background: var(--bg); color: var(--text); resize: vertical;
+}
+.avis.ouvert .avis-com { display: block; }
+.avis-liste li { display: flex; gap: 8px; margin-bottom: 8px; }

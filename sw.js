@@ -5,7 +5,7 @@
   sinon on affiche la version en cache.
   Change VERSION à chaque mise à jour : les téléphones rechargent alors l'app tout seuls.
 */
-const VERSION = "v6";
+const VERSION = "v7";
 const CACHE = `voyage-thailande-${VERSION}`;
 const SHELL = [
   "./",
