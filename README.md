@@ -57,6 +57,6 @@ Puis ouvrir http://localhost:8791.
 
 - Khao Sok (lac Cheow Lan) : Vyacheslav Argenberg, CC BY 4.0, Wikimedia Commons
 - Thaïlande (accueil) : Unsplash
-- Railay West : Koshyk, CC BY, Flickr
+- Railay West (aussi l'icône de l'app) : Koshyk, CC BY, Flickr
 - Koh Yao Yai : Avec un sac sur le dos, CC BY, Flickr
 - Nai Yang : Andy Mitchell, CC BY-SA, Flickr
