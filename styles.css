@@ -501,10 +501,4 @@ body.lb-open { overflow: hidden; }
   background: var(--bg); color: var(--text); border: 1px solid var(--line);
 }
 .avis-btn.on { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 600; }
-.avis-com {
-  display: none; width: 100%; box-sizing: border-box; margin-top: 6px; padding: 6px 8px;
-  font: inherit; font-size: .88rem; border: 1px solid var(--line); border-radius: 10px;
-  background: var(--bg); color: var(--text); resize: vertical;
-}
-.avis.ouvert .avis-com { display: block; }
 .avis-liste li { display: flex; gap: 8px; margin-bottom: 8px; }
