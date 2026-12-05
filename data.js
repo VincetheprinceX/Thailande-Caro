@@ -8,7 +8,7 @@
 */
 
 const TRIP = {
-  titre: "Thaïlande",
+  titre: "Thaïlande décembre 2026",
   sousTitre: "Notre carnet de voyage",
   // Bandeau affiché en haut des pages tant que le programme n'est pas complet (mettre "" pour le retirer)
   bandeau: "Programme en cours de préparation : les transferts et les excursions ne sont pas encore réservés (voir l'onglet À faire).",
