@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe2be"/><stop offset="1" stop-color="#f79e8c"/></linearGradient>
+<clipPath id="c"><rect width="1024" height="1024" rx="224"/></clipPath></defs>
+<g clip-path="url(#c)">
+<rect width="1024" height="1024" fill="url(#sky)"/>
+<circle cx="470" cy="600" r="210" fill="#ffd27a"/>
+<polygon fill="#2a6f63" points="60,770 95,600 140,505 200,455 255,480 290,560 315,680 330,770"/>
+<polygon fill="#215a50" points="600,770 625,610 660,470 715,360 780,320 835,350 870,450 895,600 915,770"/>
+<polygon fill="#2a6f63" points="840,770 860,640 905,560 960,545 1000,600 1024,650 1024,770"/>
+<polygon fill="#1d8f96" points="0,760 1024,760 1024,1024 0,1024"/>
+<polygon fill="#5cc3c4" points="90,905 300,905 300,917 90,917"/>
+<polygon fill="#5cc3c4" points="640,950 900,950 900,962 640,962"/>
+<polygon fill="#5a3520" points="300,842 312,836 226,900 214,894"/>
+<polygon fill="#7b4a2a" points="300,840 330,872 660,872 730,835 785,770 800,735 770,752 720,812 690,830"/>
+<polygon fill="#a8683a" points="300,840 690,830 720,812 728,820 696,842 304,852"/>
+<polygon fill="#c8323c" points="790,742 835,770 800,760"/>
+<polygon fill="#ffd27a" points="784,756 826,792 792,776"/>
+</g></svg>
