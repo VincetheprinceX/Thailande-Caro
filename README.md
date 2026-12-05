@@ -1,4 +1,4 @@
-# Carnet de voyage Thaïlande (Caroline, Mathilde & les parents)
+# Carnet de voyage Thaïlande
 
 10 → 20 décembre 2026 : Khao Sok, Railay, Koh Yao Yai, Phuket (Nai Yang).
 
