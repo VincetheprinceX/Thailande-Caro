@@ -16,7 +16,7 @@ const TRIP = {
   rappels: [
     { du: "2026-12-01", au: "2026-12-10", texte: "🛂 Le 8 décembre : remplir la carte d'arrivée TDAC, une par personne", tache: "Carte d'arrivée en ligne (TDAC)" },
   ],
-  bandeau: "Programme en cours de préparation : les transferts et les excursions ne sont pas encore réservés (voir l'onglet À faire).",
+  bandeau: "Programme en cours de préparation : certains transferts et excursions ne sont pas encore réservés (voir l'onglet À faire).",
 
   debut: "2026-12-10",
   fin: "2026-12-20",
@@ -54,7 +54,7 @@ const TRIP = {
       titre: "Arrivée à Phuket · route vers la jungle",
       activites: [
         { heure: "09:25", titre: "Arrivée à Phuket (HKT), terminal international", type: "vol", note: "Immigration et bagages. Retirer des bahts au distributeur de l'aéroport et acheter une carte SIM si besoin", lieu: "Phuket International Airport", gps: [8.1101, 98.3058] },
-        { heure: "10:30", titre: "Transfert en minivan jusqu'à Khao Sok", type: "transport", note: "⚠️ Pas encore réservé. Minivan privé pour 4 avec les bagages, environ 2 h 30 à 3 h de route. Pause déjeuner en chemin" },
+        { heure: "10:30", titre: "Transfert en minivan jusqu'à Khao Sok", type: "transport", note: "✅ Réservé. Prise en charge à l'aéroport de Phuket après le vol, jusqu'au Magical Mountain View Resort : environ 2 h 30 à 3 h de route. Pause déjeuner en chemin" },
         { heure: "14:00", titre: "Installation au Magical Mountain View Resort", type: "hotel", note: "Arrivée à partir de 14:00 (jusqu'à 21:00). Deux piscines, vue sur les montagnes", lieu: "Magical Mountain View Resort, 292/1 Moo 7 Khlong Sok, Phanom, Surat Thani", gps: [8.9019, 98.6249] },
         { titre: "Repos, piscine et premières vues sur les pitons calcaires", type: "nature", note: "Journée tranquille après la nuit dans l'avion" },
         { titre: "Dîner au resort ou dans le coin", type: "repas" },
@@ -65,9 +65,8 @@ const TRIP = {
       ville: "Khao Sok",
       titre: "Le lac Cheow Lan",
       activites: [
-        { heure: "08:00", titre: "Excursion à la journée sur le lac Cheow Lan", type: "bateau", note: "⚠️ À réserver (à l'hôtel ou en agence). Prise en charge à l'hôtel le matin, route jusqu'au barrage de Ratchaprapha, puis bateau longtail entre les pitons calcaires qui sortent de l'eau. En général : baignade et kayak autour des maisons flottantes, déjeuner sur le lac, petite marche dans la jungle jusqu'à une grotte. Retour vers 16:00 – 17:00", lieu: "Ratchaprapha Dam, Cheow Lan Lake", gps: [8.9721, 98.8058] },
+        { heure: "08:45", titre: "Excursion au lac Cheow Lan (bateau partagé)", type: "bateau", note: "Prise en charge à l'hôtel entre 08:45 et 09:15. Arrêt photo au-dessus du lac, puis bateau longtail jusqu'aux pitons de Khao Sam Kler, le site le plus connu du lac. Déjeuner au restaurant flottant, baignade ou kayak sur le lac. Visite de la grotte Diamond Cave (stalactites et stalagmites). Retour à l'hôtel entre 17:00 et 17:30. 2 000 THB par personne ; l'entrée du parc national n'est pas comprise : prévoir du liquide", lieu: "Ratchaprapha Dam, Cheow Lan Lake", gps: [8.9721, 98.8058] },
         { titre: "À emporter pour le lac", type: "bagages", note: "Maillot de bain, serviette, crème solaire, anti-moustique, chapeau, sandales qui vont dans l'eau, pochette étanche pour les téléphones" },
-        { titre: "Retour au resort et piscine", type: "hotel" },
         { titre: "Dîner", type: "repas" },
       ],
     },
@@ -185,8 +184,7 @@ const TRIP = {
     { icone: "🏦", date: "2026-12-07", titre: "Prévenir la banque du voyage à l'étranger", detail: "Signaler le séjour en Thaïlande du 10 au 20 déc. (dans l'appli ou auprès du conseiller) pour éviter un blocage de carte. En profiter pour vérifier les plafonds de paiement et de retrait à l'étranger, et les frais par retrait." },
     { icone: "📱", date: "2026-12-08", titre: "Prendre un forfait téléphone pour la Thaïlande", detail: "La Thaïlande est hors de l'Union européenne : sans option, l'internet mobile coûte très cher. Au choix : option internationale chez son opérateur, eSIM à installer avant le départ, ou carte SIM thaïe à l'aéroport de Phuket (passeport demandé). Vérifier avant que le téléphone accepte les eSIM ou une autre carte SIM." },
     { icone: "✈️", date: "2026-12-09", titre: "Enregistrement en ligne Air France", detail: "Vol AF156 du 10 déc. : ouvert 30 h avant le vol (le 9 vers 10:00), sur airfrance.fr ou l'appli. Choisir les sièges." },
-    { icone: "🚐", date: "2026-12-11", titre: "Réserver le transfert aéroport de Phuket → Khao Sok", detail: "Minivan privé pour 4 avec les bagages, prise en charge à l'aéroport après le vol AF156 (atterrissage 09:25). Demander au Magical Mountain View Resort ou passer par une agence de transferts." },
-    { icone: "🛶", date: "2026-12-12", titre: "Réserver l'excursion du lac Cheow Lan", detail: "Excursion à la journée avec prise en charge à l'hôtel : demander au Magical Mountain View Resort." },
+    { icone: "🛶", date: "2026-12-12", titre: "Réserver l'excursion du lac Cheow Lan", detail: "Excursion choisie : « 1 Day Tour Cheow Larn Lake – shared boat tour », 2 000 THB par personne, prise en charge à l'hôtel entre 08:45 et 09:15. Entrée du parc national en plus." },
     { icone: "🚐", date: "2026-12-13", titre: "Réserver le transfert Khao Sok → Railay", detail: "Minivan jusqu'à l'embarcadère (Ao Nang ou Ao Nam Mao), puis bateau longtail jusqu'à Railay. Départ vers 12:00 après le check-out." },
     { icone: "🚤", date: "2026-12-16", titre: "Réserver le bateau Railay → Koh Yao Yai", detail: "Voir le point à vérifier : transfert de l'hôtel ou speedboat partagé." },
     { icone: "🚤", date: "2026-12-19", titre: "Réserver le retour Koh Yao Yai → Phuket", detail: "Demander à Koh Yao Yai Village : speedboat jusqu'à Phuket et taxi jusqu'au Himaphan Boutique Resort, à côté de l'aéroport." },
@@ -252,7 +250,9 @@ const TRIP = {
         note: "À moins de 1 km de l'aéroport. Plage de Nai Yang à environ 3 km.",
       },
     ],
-    transports: [],
+    transports: [
+      { titre: "Minivan aéroport de Phuket → Magical Mountain View Resort", date: "2026-12-11", statut: "Réservé", detail: "Prise en charge à l'aéroport de Phuket après le vol AF156 (atterrissage 09:25), environ 2 h 30 à 3 h de route jusqu'à Khao Sok." },
+    ],
     activites: [],
   },
 
