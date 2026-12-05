@@ -592,8 +592,6 @@
           </div>
         </section>
 
-        ${bingoHTML()}
-
         ${notice()}
 
         <section>
@@ -757,6 +755,7 @@
           <p class="credits">Chaque point disparaît de la liste une fois réglé.</p>`
         : `<div class="all-done">🎉<h2>Tout est prêt pour la Thaïlande !</h2><p class="muted">Plus rien à vérifier ni à faire.</p></div>`}
         ${valiseHTML()}
+        ${bingoHTML()}
       </div>`;
   }
 

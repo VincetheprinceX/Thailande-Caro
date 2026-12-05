@@ -525,6 +525,7 @@ body.lb-open { overflow: hidden; }
 .todo li[data-valise] .todo-mark { width: 24px; height: 24px; }
 
 /* ===== Bingo des saveurs ===== */
+#bingo { margin-top: 26px; }
 .bingo-grille { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
 .bingo-case {
   font: inherit; color: var(--text); cursor: pointer; aspect-ratio: 1 / 1.05;

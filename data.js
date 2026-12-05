@@ -203,14 +203,14 @@ const TRIP = {
     { emoji: "🍚", nom: "Khao pad (riz sauté)" },
     { emoji: "🍢", nom: "Satay" },
     { emoji: "🍝", nom: "Mee hokkien" },
-    { emoji: "🐟", nom: "Poisson grillé" },
-    { emoji: "🦐", nom: "Crevettes grillées" },
     { emoji: "🥭", nom: "Riz gluant à la mangue" },
     { emoji: "🫓", nom: "Roti banane" },
-    { emoji: "🥥", nom: "Noix de coco fraîche" },
-    { emoji: "🧋", nom: "Cha yen (thé glacé)" },
     { emoji: "🥤", nom: "Shake de fruits" },
-    { emoji: "🍍", nom: "Ananas de Phuket" },
+    { emoji: "🍺", nom: "Bière Singha ou Chang" },
+    { emoji: "🧋", nom: "Cha yen (thé glacé)" },
+    { emoji: "☕", nom: "Oliang (café glacé)" },
+    { emoji: "🍋", nom: "Nam manao (citronnade)" },
+    { emoji: "🫖", nom: "Nam anchan (thé bleu)" },
   ],
 
   // Check-list à cocher (onglet "À faire") : chacun coche sur son téléphone
@@ -303,7 +303,7 @@ const TRIP = {
         { titre: "Savoir-vivre", lignes: ["Épaules et genoux couverts dans les temples", "Koh Yao Yai est une île surtout musulmane : tenue correcte en dehors de la plage, alcool discret", "Ne jamais critiquer la famille royale", "Ne pas toucher la tête des gens"] },
         { titre: "Spécialités à goûter", lignes: ["Pad thaï : nouilles de riz sautées, crevettes ou poulet, cacahuètes", "Tom yum goong : soupe épicée et acidulée aux crevettes, citronnelle et galanga", "Massaman : curry doux aux cacahuètes et pommes de terre, d'origine musulmane, très présent dans le Sud", "Gaeng som et curry jaune du Sud (gaeng lueang) : au poisson, très relevés", "Som tam : salade de papaye verte (demander « mai phet » pour moins épicé)", "Curry vert (gaeng khiao wan) : au lait de coco et basilic thaï, souvent bien relevé", "Khao pad : riz sauté, simple et jamais trop épicé", "Satay : brochettes marinées, sauce aux cacahuètes", "Poisson et fruits de mer grillés au bord de l'eau, à Railay et Koh Yao Yai", "Khao niao mamuang : riz gluant à la mangue et au lait de coco"] },
         { titre: "Spécialités de Phuket", lignes: ["Mee hokkien : nouilles jaunes sautées aux fruits de mer", "Moo hong : porc braisé au poivre noir et à la sauce soja", "Khanom jeen : vermicelles de riz servis avec un curry, souvent au petit-déjeuner", "Ananas de Phuket, petit et très sucré"] },
-        { titre: "À boire et en dessert", lignes: ["Noix de coco fraîche, à boire à la paille", "Cha yen : thé glacé au lait, orange vif", "Shakes de fruits frais : mangue, ananas, fruit de la passion", "Roti : crêpe à la banane et au lait concentré, sur les stands de rue", "Sur Koh Yao Yai, île surtout musulmane : cuisine halal, peu de porc et d'alcool"] },
+        { titre: "À boire et en dessert", lignes: ["Noix de coco fraîche, à boire à la paille", "Cha yen : thé glacé au lait, orange vif", "Oliang : café noir glacé et sucré, à la thaïe", "Nam manao : citronnade au citron vert, sucrée et salée", "Nam anchan : infusion de fleurs de pois papillon, d'un bleu vif qui vire au violet avec du citron", "Bières thaïes : Singha et Chang, bien fraîches", "Shakes de fruits frais : mangue, ananas, fruit de la passion", "Roti : crêpe à la banane et au lait concentré, sur les stands de rue", "Sur Koh Yao Yai, île surtout musulmane : cuisine halal, peu de porc et d'alcool"] },
         { titre: "Santé", lignes: ["Boire de l'eau en bouteille", "Anti-moustique, surtout à Khao Sok le soir", "Bien s'hydrater avec la chaleur"] },
       ],
       phrases: [
