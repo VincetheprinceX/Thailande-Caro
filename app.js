@@ -22,7 +22,7 @@
     parseDate(s).toLocaleDateString("fr-FR", opts);
   const fmtShort = (s) => fmtDate(s, { day: "numeric", month: "short" });
   const nuits = (n) => `${n} nuit${n > 1 ? "s" : ""}`;
-  // "Caroline, Mathilde & les parents"
+  // Liste en français : "A, B & C"
   const listeFR = (l) => (l.length < 2 ? l.join("") : `${l.slice(0, -1).join(", ")} & ${l[l.length - 1]}`);
   const mapsUrl = (q) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
   const store = {

@@ -1,6 +1,6 @@
 # Carnet de voyage Thaïlande : consignes pour Claude
 
-App web pour téléphone (PWA), en français, pour le voyage de Caroline, Mathilde et leurs parents en Thaïlande, du 10 au 20 décembre 2026 : Khao Sok → Railay → Koh Yao Yai → Phuket (Nai Yang). Vols Air France AF156 / AF157, Paris CDG ⇄ Phuket.
+App web pour téléphone (PWA), en français, pour un voyage en famille en Thaïlande, du 10 au 20 décembre 2026 : Khao Sok → Railay → Koh Yao Yai → Phuket (Nai Yang). Vols Air France AF156 / AF157, Paris CDG ⇄ Phuket.
 
 - En ligne : https://vincetheprincex.github.io/Thailande-Caro/ (GitHub Pages, branche `main`, dossier racine).
 - Les voyageurs lisent l'app. Seules les personnes qui ont accès au dépôt la modifient, en demandant les changements à Claude.
@@ -38,3 +38,4 @@ App web pour téléphone (PWA), en français, pour le voyage de Caroline, Mathil
 - Photos des étapes : licences libres uniquement, avec le crédit dans `infos.thailande.credits` (onglet Infos) et dans le README. Bonne source : l'API Openverse (`api.openverse.org`) qui donne des photos Flickr en CC BY / CC BY-SA. Wikimedia Commons limite fortement les téléchargements (erreur 429, attendre 10 min) : une photo à la fois, avec des pauses. Unsplash bloque les scripts.
 - Un jour du programme peut avoir sa propre image (`photo` dans `jours`) : le 10 décembre utilise `img/depart.svg`, une illustration d'avion dessinée pour le carnet.
 - Le carnet photo a été retiré de l'app (décembre 2026), ainsi que la ligne des prénoms sur l'accueil : ne pas les remettre sans qu'on le demande.
+- Aucun prénom ni « les parents » nulle part dans le dépôt, l'app ou l'image d'aperçu du lien (`img/apercu.jpg`, refaite sans prénoms ; changer `?v=` dans la balise og:image de index.html quand on la refait).
