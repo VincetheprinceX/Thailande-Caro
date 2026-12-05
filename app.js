@@ -91,6 +91,70 @@
     t ? `<a class="chip" href="https://wa.me/${esc(String(t).replace(/\D/g, ""))}" target="_blank" rel="noopener">💬 WhatsApp</a>` : "";
   const notice = () => (T.bandeau ? `<div class="notice">${esc(T.bandeau)}</div>` : "");
 
+  // ---------- Météo des étapes (Open-Meteo : gratuit, sans clé) ----------
+  // Relue à chaque ouverture de l'app (au plus toutes les 3 h), gardée sur le téléphone pour le mode hors-ligne.
+  const METEO_KEY = "carnet-thailande-meteo";
+  const METEO_TTL = 3 * 3600 * 1000;
+  let meteo = (() => { try { return JSON.parse(localStorage.getItem(METEO_KEY)); } catch { return null; } })();
+  const wmo = (c) =>
+    c === 0 ? ["☀️", "Ensoleillé"] : c <= 2 ? ["🌤️", "Quelques nuages"] : c === 3 ? ["☁️", "Couvert"]
+    : c <= 48 ? ["🌫️", "Brume"] : c <= 57 ? ["🌦️", "Bruine"] : c <= 67 ? ["🌧️", "Pluie"]
+    : c <= 77 ? ["🌨️", "Neige"] : c <= 82 ? ["🌦️", "Averses"] : ["⛈️", "Orages"];
+  const datesVoyage = () => { const l = []; for (let d = debut; d <= fin; d = addDays(d, 1)) l.push(d); return l; };
+  const meteoDe = (date) => meteo?.jours?.[date] || null;
+  const meteoCourt = (date, sep = " · ") => {
+    const m = meteoDe(date);
+    if (!m) return "";
+    const [ic, lib] = wmo(m.code);
+    return `<span title="${lib}">${ic}</span> ${Math.round(m.max)}° / ${Math.round(m.min)}°${m.pluie != null ? `${sep}💧 ${m.pluie} %` : ""}`;
+  };
+  const meteoListeHTML = () => {
+    const lignes = datesVoyage().filter((d) => etapeDe(d) && meteoDe(d));
+    if (!lignes.length) return `<p class="muted small">${navigator.onLine === false ? "Météo indisponible hors connexion." : "Chargement de la météo…"}</p>`;
+    const maj = new Date(meteo.maj).toLocaleString("fr-FR", { weekday: "short", hour: "2-digit", minute: "2-digit" });
+    return `
+      <ul class="plain meteo-liste">${lignes.map((d) => `
+        <li><a href="#/programme/${d}">
+          <span class="meteo-date">${fmtDate(d, { weekday: "short", day: "numeric" })}</span>
+          <span class="meteo-lieu">${esc(etapeDe(d).ville.split(" · ").pop())}</span>
+          <span class="meteo-val">${meteoCourt(d, "  ")}</span>
+        </a></li>`).join("")}</ul>
+      <p class="muted small meteo-note">Mise à jour ${maj} · au-delà de 5 à 7 jours, la prévision reste indicative · Données <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a></p>`;
+  };
+  const meteoRafraichirPage = () => {
+    document.querySelectorAll("[data-meteo]").forEach((el) => { el.innerHTML = meteoCourt(el.dataset.meteo); });
+    document.querySelectorAll("[data-meteo-liste]").forEach((el) => { el.innerHTML = meteoListeHTML(); });
+  };
+  let meteoEnCours = false;
+  async function chargerMeteo() {
+    if (meteoEnCours || (meteo && Date.now() - meteo.maj < METEO_TTL)) return;
+    const lieux = etapes.filter((e) => e.gps);
+    if (!lieux.length) return;
+    meteoEnCours = true;
+    try {
+      const url = "https://api.open-meteo.com/v1/forecast"
+        + `?latitude=${lieux.map((e) => e.gps[0]).join(",")}&longitude=${lieux.map((e) => e.gps[1]).join(",")}`
+        + "&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max"
+        + "&timezone=Asia%2FBangkok&past_days=10&forecast_days=16";
+      const res = await fetch(url);
+      if (!res.ok) throw new Error(res.status);
+      let data = await res.json();
+      if (!Array.isArray(data)) data = [data];
+      const jours = {};
+      datesVoyage().forEach((d) => {
+        const i = lieux.indexOf(etapeDe(d)), dl = data[i]?.daily;
+        const k = dl ? dl.time.indexOf(d) : -1;
+        if (k >= 0 && dl.weather_code[k] != null) {
+          jours[d] = { code: dl.weather_code[k], max: dl.temperature_2m_max[k], min: dl.temperature_2m_min[k], pluie: dl.precipitation_probability_max?.[k] ?? null };
+        }
+      });
+      meteo = { maj: Date.now(), jours };
+      try { localStorage.setItem(METEO_KEY, JSON.stringify(meteo)); } catch { /* stockage indisponible */ }
+    } catch { /* hors connexion : on garde la dernière météo connue */ }
+    meteoEnCours = false;
+    meteoRafraichirPage();
+  }
+
   // ---------- Rappels en haut de l'app ----------
   const rappelHTML = () => {
     const t = todayISO();
@@ -425,6 +489,11 @@
         </section>` : ""}
 
         <section>
+          <div class="section-head"><h2>🌤️ Météo des étapes</h2></div>
+          <div class="card" data-meteo-liste>${meteoListeHTML()}</div>
+        </section>
+
+        <section>
           <div class="section-head"><h2>🗺️ Notre parcours</h2><a class="muted small" href="#/carte">Plein écran →</a></div>
           ${carteHTML()}
         </section>
@@ -493,6 +562,7 @@
           <span class="day-hero-kicker">Jour ${n} · ${fmtDate(sel)}${sel === t ? " · aujourd'hui" : ""}</span>
           <h1>${esc(titre)}</h1>
           ${jour?.ville || e ? `<span class="day-hero-city">📍 ${esc(jour?.ville || e.ville)}</span>` : ""}
+          ${etapeDe(sel) ? `<span class="day-hero-meteo" data-meteo="${sel}">${meteoCourt(sel)}</span>` : ""}
           ${lieuxCarte.some((a) => a.date === sel) ? `<a class="day-hero-map" href="#/carte/${sel}">🗺️ Carte du jour</a>` : ""}
         </div>
       </section>
@@ -775,6 +845,7 @@
     if (!keepScroll) window.scrollTo(0, 0);
     if (page === "infos") bindInfos();
     if (page === "programme") bindProgramme();
+    chargerMeteo();
     tick();
   }
 
@@ -859,6 +930,8 @@
     if (cd) { const r = resteAvantDecollage(); if (r) cd.textContent = r; else render(); }
   }
   setInterval(tick, 30000);
+  setInterval(chargerMeteo, 30 * 60 * 1000);
+  window.addEventListener("online", chargerMeteo);
 
   // Pastille du nombre de points ouverts
 
