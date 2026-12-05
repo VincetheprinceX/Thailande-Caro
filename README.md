@@ -15,7 +15,7 @@ Une app web pour téléphone (PWA). Il suffit d'un lien pour l'ouvrir, elle s'in
 | `data.js` | **Tout le contenu du voyage** : programme, réservations, infos pratiques. C'est le seul fichier à modifier au quotidien. |
 | `index.html`, `styles.css`, `app.js` | Structure, design et logique de l'app |
 | `sw.js` | Mode hors-ligne |
-| `img/` | Photos (Wikimedia Commons et Unsplash, licences libres), gardées en cache pour le mode hors-ligne |
+| `img/` | Photos (Wikimedia Commons, Flickr et Unsplash, licences libres), gardées en cache pour le mode hors-ligne |
 | `photos/` | Nos photos du carnet, un sous-dossier par jour (créé par `outils/ajouter_photos.py`) |
 | `outils/ajouter_photos.py` | Prépare les photos du jour : `python outils/ajouter_photos.py 2026-12-12 IMG_1.jpg IMG_2.jpg` (taille réduite, miniature, GPS et métadonnées retirés), puis ajouter les lignes affichées dans `journal` (data.js) |
 | `manifest.webmanifest`, `icons/` | Installation sur l'écran d'accueil |
@@ -57,3 +57,6 @@ Puis ouvrir http://localhost:8791.
 
 - Khao Sok (lac Cheow Lan) : Vyacheslav Argenberg, CC BY 4.0, Wikimedia Commons
 - Thaïlande (accueil) : Unsplash
+- Railay West : Koshyk, CC BY, Flickr
+- Koh Yao Yai : Avec un sac sur le dos, CC BY, Flickr
+- Nai Yang : Andy Mitchell, CC BY-SA, Flickr

@@ -22,7 +22,7 @@ const TRIP = {
 
   // Grandes étapes (une par hébergement). "au" = jour du départ.
   etapes: [
-    // photo : image dans le dossier img/ (photos Wikimedia Commons, voir les crédits dans l'onglet Infos)
+    // photo : image dans le dossier img/ (licences libres, crédits dans l'onglet Infos et le README)
     { pays: "thailande", ville: "Khao Sok", du: "2026-12-11", au: "2026-12-13", photo: "img/khao-sok.jpg", gps: [8.9019, 98.6249] },
     { pays: "thailande", ville: "Railay", du: "2026-12-13", au: "2026-12-16", photo: "img/railay.jpg", gps: [8.0149, 98.8416] },
     { pays: "thailande", ville: "Koh Yao Yai", du: "2026-12-16", au: "2026-12-19", photo: "img/koh-yao-yai.jpg", gps: [8.0321, 98.6020] },
@@ -283,7 +283,7 @@ const TRIP = {
         { fr: "Pas épicé, s'il vous plaît", local: "Mai phet" },
         { fr: "Délicieux", local: "Aroi" },
       ],
-      credits: "Photos : Wikimedia Commons et Unsplash",
+      credits: "Photos : V. Argenberg (CC BY 4.0, Wikimedia Commons), Koshyk (CC BY), Avec un sac sur le dos (CC BY), Andy Mitchell (CC BY-SA) sur Flickr, Unsplash",
     },
   },
 };
