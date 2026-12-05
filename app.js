@@ -112,7 +112,7 @@
   const SANS_AVIS = new Set(["vol", "transport", "train", "bagages"]);
   const etoiles = (n) => (typeof n === "number" ? "★".repeat(n) + "☆".repeat(5 - n) : "");
   const avisHTML = (date, a) => {
-    if (!date || SANS_AVIS.has(a.type) || date > todayISO()) return "";
+    if (!date || SANS_AVIS.has(a.type)) return "";
     const id = `${date}|${a.titre}`, v = avisTous()[id] || {};
     const n = typeof v.note === "number" ? v.note : null;
     const stars = [1, 2, 3, 4, 5].map((i) =>
