@@ -106,7 +106,7 @@
     const m = meteoDe(date);
     if (!m) return "";
     const [ic, lib] = wmo(m.code);
-    return `<span title="${lib}">${ic}</span> ${Math.round(m.max)}° / ${Math.round(m.min)}°${m.pluie != null ? `${sep}💧 ${m.pluie} %` : ""}`;
+    return `<span title="${lib}">${ic}</span> ${Math.round(m.max)}° / ${Math.round(m.min)}°${m.pluie != null ? `${sep}<span title="Risque de pluie dans la journée">💧 ${m.pluie} %</span>` : ""}`;
   };
   const meteoListeHTML = () => {
     const lignes = datesVoyage().filter((d) => etapeDe(d) && meteoDe(d));
@@ -119,7 +119,7 @@
           <span class="meteo-lieu">${esc(etapeDe(d).ville.split(" · ").pop())}</span>
           <span class="meteo-val">${meteoCourt(d, "  ")}</span>
         </a></li>`).join("")}</ul>
-      <p class="muted small meteo-note">Mise à jour ${maj} · au-delà de 5 à 7 jours, la prévision reste indicative · Données <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a></p>`;
+      <p class="muted small meteo-note">💧 = risque qu'il pleuve au moins un peu dans la journée · Mise à jour ${maj} · au-delà de 5 à 7 jours, la prévision reste indicative · Données <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a></p>`;
   };
   const meteoRafraichirPage = () => {
     document.querySelectorAll("[data-meteo]").forEach((el) => { el.innerHTML = meteoCourt(el.dataset.meteo); });
@@ -489,11 +489,6 @@
         </section>` : ""}
 
         <section>
-          <div class="section-head"><h2>🌤️ Météo des étapes</h2></div>
-          <div class="card" data-meteo-liste>${meteoListeHTML()}</div>
-        </section>
-
-        <section>
           <div class="section-head"><h2>🗺️ Notre parcours</h2><a class="muted small" href="#/carte">Plein écran →</a></div>
           ${carteHTML()}
         </section>
@@ -518,6 +513,11 @@
         </section>
 
         ${notice()}
+
+        <section>
+          <div class="section-head"><h2>🌤️ Météo des étapes</h2></div>
+          <div class="card" data-meteo-liste>${meteoListeHTML()}</div>
+        </section>
       </div>`;
   }
 
