@@ -26,7 +26,7 @@ App web pour téléphone (PWA), en français, pour le voyage de Caroline, Mathil
 - Dates au format `"AAAA-MM-JJ"`, heures `"HH:MM"`, en heure locale.
 - Ce qui n'est pas encore réservé (transferts, bateaux, excursions) va dans `aFaire`. Les questions à trancher vont dans `aVerifier`. Une fois réglé, supprimer le point ou mettre `fait: true` : il disparaît de l'app.
 - Rappels en haut de toutes les pages : `rappels` (data.js), affichés entre `du` et `au`, et retirés dès que la tâche liée (`tache`) passe à `fait: true`.
-- Avis 👍/👎 + commentaire sur les activités passées : gardés seulement sur le téléphone de chacun (localStorage), partageables depuis l'onglet Infos. Ne pas les recopier dans data.js sans accord : le site est public.
+- Avis (note de 0 à 5 étoiles + commentaire) sur les activités passées : gardés seulement sur le téléphone de chacun (localStorage), partageables depuis l'onglet Infos. Ne pas les recopier dans data.js sans accord : le site est public.
 - Ne pas multiplier les ⚠️ : seulement pour un vrai risque (rater un vol ou un bateau, mauvais aéroport, enregistrement qui ferme). Une petite marge sur un horaire n'en mérite pas.
 - Quand une réservation arrive (capture d'écran, e-mail), mettre à jour à la fois le programme du jour (`jours`), la réservation (`reservations`) et retirer la tâche correspondante de `aFaire`.
 

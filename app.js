@@ -106,18 +106,23 @@
   const avisTous = () => { try { return JSON.parse(localStorage.getItem(AVIS_KEY)) || {}; } catch { return {}; } };
   const avisMaj = (id, champ, val) => {
     const all = avisTous(), v = { ...(all[id] || {}), [champ]: val };
-    if (!v.note && !v.com) delete all[id]; else all[id] = v;
+    if (typeof v.note !== "number" && !v.com) delete all[id]; else all[id] = v;
     try { localStorage.setItem(AVIS_KEY, JSON.stringify(all)); } catch { /* stockage indisponible */ }
   };
   const SANS_AVIS = new Set(["vol", "transport", "train", "bagages"]);
+  const etoiles = (n) => (typeof n === "number" ? "★".repeat(n) + "☆".repeat(5 - n) : "");
   const avisHTML = (date, a) => {
     if (!date || SANS_AVIS.has(a.type) || date > todayISO()) return "";
     const id = `${date}|${a.titre}`, v = avisTous()[id] || {};
-    const btn = (note, label) =>
-      `<button type="button" class="avis-btn${v.note === note ? " on" : ""}" data-note="${note}" aria-pressed="${v.note === note}">${label}</button>`;
+    const n = typeof v.note === "number" ? v.note : null;
+    const stars = [1, 2, 3, 4, 5].map((i) =>
+      `<button type="button" class="star${n !== null && i <= n ? " on" : ""}" data-note="${i}" aria-label="${i} étoile${i > 1 ? "s" : ""}">${n !== null && i <= n ? "★" : "☆"}</button>`).join("");
     return `
-      <div class="avis${v.note || v.com ? " ouvert" : ""}" data-avis="${esc(id)}">
-        <div class="avis-row">${btn("oui", "👍 Aimé")}${btn("non", "👎 Pas aimé")}<button type="button" class="avis-btn" data-com-open aria-label="Ajouter un commentaire">💬</button></div>
+      <div class="avis${n !== null || v.com ? " ouvert" : ""}" data-avis="${esc(id)}">
+        <div class="avis-row">
+          <button type="button" class="star zero${n === 0 ? " on" : ""}" data-note="0" aria-label="0 étoile">0</button>${stars}
+          <button type="button" class="avis-btn" data-com-open aria-label="Ajouter un commentaire">💬</button>
+        </div>
         <textarea class="avis-com" rows="2" placeholder="Un commentaire ?">${esc(v.com || "")}</textarea>
       </div>`;
   };
@@ -642,7 +647,7 @@
         ${avisListe().length ? `
         <div class="section-head"><h2>⭐ Mes avis</h2><span class="muted small">sur ce téléphone</span></div>
         <div class="card">
-          <ul class="plain avis-liste">${avisListe().map((a) => `<li><span>${a.note === "oui" ? "👍" : a.note === "non" ? "👎" : "💬"}</span><span><b>${esc(a.titre)}</b> <span class="muted small">${fmtShort(a.date)}</span>${a.com ? `<br><span class="muted">« ${esc(a.com)} »</span>` : ""}</span></li>`).join("")}</ul>
+          <ul class="plain avis-liste">${avisListe().map((a) => `<li><span><b>${esc(a.titre)}</b> <span class="muted small">${fmtShort(a.date)}</span>${typeof a.note === "number" ? `<br><span class="stars-ro">${etoiles(a.note)}</span> <span class="muted small">${a.note}/5</span>` : ""}${a.com ? `<br><span class="muted">« ${esc(a.com)} »</span>` : ""}</span></li>`).join("")}</ul>
           <button type="button" class="chip" data-partager-avis>📤 Partager mes avis</button>
         </div>` : ""}
 
@@ -816,10 +821,14 @@
       const box = av.closest("[data-avis]");
       box.classList.add("ouvert");
       if (av.dataset.comOpen != null) { box.querySelector("textarea").focus(); return; }
-      const deja = av.classList.contains("on");
-      box.querySelectorAll("[data-note]").forEach((b) => { b.classList.remove("on"); b.setAttribute("aria-pressed", "false"); });
-      if (!deja) { av.classList.add("on"); av.setAttribute("aria-pressed", "true"); }
-      avisMaj(box.dataset.avis, "note", deja ? "" : av.dataset.note);
+      const n = Number(av.dataset.note), avant = avisTous()[box.dataset.avis]?.note;
+      const note = avant === n ? null : n; // retoucher la même note l'efface
+      box.querySelectorAll("[data-note]").forEach((b) => {
+        const i = Number(b.dataset.note), on = note !== null && (i === 0 ? note === 0 : i <= note);
+        b.classList.toggle("on", on);
+        if (i > 0) b.textContent = on ? "★" : "☆";
+      });
+      avisMaj(box.dataset.avis, "note", note);
       return;
     }
     const partager = e.target.closest("[data-partager-avis]");
@@ -843,7 +852,7 @@
     .sort((a, b) => a.date.localeCompare(b.date));
   async function partagerAvis(btn) {
     const texte = `Nos avis · ${T.titre}\n\n` + avisListe().map((a) =>
-      `${fmtDate(a.date, { weekday: "short", day: "numeric", month: "short" })} · ${a.titre}${a.note === "oui" ? " 👍" : a.note === "non" ? " 👎" : ""}${a.com ? `\n   « ${a.com} »` : ""}`).join("\n");
+      `${fmtDate(a.date, { weekday: "short", day: "numeric", month: "short" })} · ${a.titre}${typeof a.note === "number" ? ` · ${etoiles(a.note)} ${a.note}/5` : ""}${a.com ? `\n   « ${a.com} »` : ""}`).join("\n");
     try {
       if (navigator.share) await navigator.share({ text: texte });
       else { await navigator.clipboard.writeText(texte); btn.textContent = "✅ Copié"; }

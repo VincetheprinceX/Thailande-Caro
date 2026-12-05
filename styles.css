@@ -488,7 +488,14 @@ body.lb-open { overflow: hidden; }
 
 /* ===== Avis ===== */
 .avis { margin-top: 8px; }
-.avis-row { display: flex; gap: 6px; flex-wrap: wrap; }
+.avis-row { display: flex; gap: 2px; flex-wrap: wrap; align-items: center; }
+.star { font: inherit; font-size: 1.2rem; line-height: 1; padding: 2px 1px; background: none; border: 0; cursor: pointer; color: var(--muted); }
+.star.on { color: var(--accent-2); }
+.star.zero { font-size: .75rem; font-weight: 700; width: 24px; height: 24px; border-radius: 50%; border: 1px solid var(--line); margin-right: 4px; }
+.star.zero.on { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+.avis-val { font-size: .8rem; color: var(--muted); margin: 0 4px; min-width: 2.2em; }
+.avis-row .avis-btn { margin-left: 6px; padding: 3px 8px; }
+.stars-ro { color: var(--accent-2); letter-spacing: 1px; }
 .avis-btn {
   font: inherit; font-size: .8rem; padding: 4px 10px; border-radius: 999px; cursor: pointer;
   background: var(--bg); color: var(--text); border: 1px solid var(--line);
