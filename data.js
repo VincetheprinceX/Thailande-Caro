@@ -192,13 +192,9 @@ const TRIP = {
     { icone: "🏝️", date: "2026-12-18", titre: "Excursion dans la baie de Phang Nga", detail: "À réserver avec l'hôtel en arrivant à Koh Yao Yai (îles Hong, James Bond Island, Koh Panyee selon l'excursion)." },
   ],
 
-  // Valise à cocher (onglet "À faire") : chacun coche sur son téléphone
+  // Check-list à cocher (onglet "À faire") : chacun coche sur son téléphone
   valise: [
-    { groupe: "Papiers", items: ["Passeport (valable encore 6 mois après l'arrivée)", "Cartes bancaires", "QR code de la carte d'arrivée TDAC", "Cartes d'embarquement Air France", "Confirmations des hôtels et excursions sur le téléphone", "Un peu d'euros pour le retour"] },
-    { groupe: "Santé", items: ["Crème solaire", "Après-soleil", "Anti-moustique", "Médicaments personnels et ordonnances", "Petite trousse de secours (pansements, antidiarrhéique, paracétamol)"] },
-    { groupe: "Vêtements", items: ["Maillots de bain", "Sandales qui vont dans l'eau", "Chapeau ou casquette", "Lunettes de soleil", "Tenue couvrant épaules et genoux (temples, Koh Yao Yai)", "Petite laine pour l'avion et la climatisation", "Vêtements légers"] },
-    { groupe: "Électronique", items: ["Adaptateur de prise", "Chargeurs", "Batterie externe", "Pochette étanche pour le téléphone", "Écouteurs pour l'avion"] },
-    { groupe: "Divers", items: ["Petit sac à dos pour les excursions", "Serviette de plage", "Gourde", "Bouchons d'oreilles et masque pour dormir dans l'avion"] },
+    { items: ["Carte d'arrivée TDAC remplie (formalité d'entrée en Thaïlande)", "Enregistrement en ligne du vol aller AF156 fait", "Enregistrement en ligne du vol retour AF157 fait"] },
   ],
 
   // Réservations, affichées dans l'onglet "Réservations"

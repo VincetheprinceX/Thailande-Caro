@@ -176,7 +176,7 @@
     return e?.gps && date >= e.du && date < e.au ? coucherSoleil(date, e.gps) : "";
   };
 
-  // ---------- Valise à cocher (sur ce téléphone) ----------
+  // ---------- Check-list à cocher (sur ce téléphone) ----------
   const VALISE_KEY = "carnet-thailande-valise";
   const valiseCoche = () => { try { return JSON.parse(localStorage.getItem(VALISE_KEY)) || {}; } catch { return {}; } };
   const valiseSave = (v) => { try { localStorage.setItem(VALISE_KEY, JSON.stringify(v)); } catch { /* stockage indisponible */ } };
@@ -187,11 +187,11 @@
     const faits = tous.filter((i) => c[i]).length;
     return `
       <section id="valise">
-        <div class="section-head"><h2>🎒 La valise</h2><span class="muted" data-valise-compte>${faits} / ${tous.length}</span></div>
+        <div class="section-head"><h2>✅ Formalités</h2><span class="muted" data-valise-compte>${faits} / ${tous.length}</span></div>
         <p class="muted small group-sub">Chacun coche sur son téléphone.</p>
         <div class="progress"><span data-valise-barre style="width:${Math.round((faits / tous.length) * 100)}%"></span></div>
         ${groupes.map((g) => `
-          <h3 class="valise-groupe">${esc(g.groupe)}</h3>
+          ${g.groupe ? `<h3 class="valise-groupe">${esc(g.groupe)}</h3>` : ""}
           <ul class="todo">${g.items.map((i) => `
             <li class="${c[i] ? "done" : ""}" data-valise="${esc(i)}" role="checkbox" aria-checked="${!!c[i]}" tabindex="0">
               <span class="todo-mark">${c[i] ? "✓" : ""}</span><span class="txt">${esc(i)}</span>
@@ -960,7 +960,7 @@
       return;
     }
     if (e.target.closest("[data-valise-reset]")) {
-      if (confirm("Tout décocher dans la valise ?")) { valiseSave({}); render({ keepScroll: true }); }
+      if (confirm("Tout décocher ?")) { valiseSave({}); render({ keepScroll: true }); }
       return;
     }
     const partager = e.target.closest("[data-partager-avis]");
