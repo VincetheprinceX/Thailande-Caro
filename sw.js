@@ -5,7 +5,7 @@
   sinon on affiche la version en cache.
   Change VERSION à chaque mise à jour : les téléphones rechargent alors l'app tout seuls.
 */
-const VERSION = "v17";
+const VERSION = "v18";
 const CACHE = `voyage-thailande-${VERSION}`;
 const SHELL = [
   "./",
@@ -22,6 +22,7 @@ const SHELL = [
   "./img/railay.jpg",
   "./img/koh-yao-yai.jpg",
   "./img/nai-yang.jpg",
+  "./img/depart.svg",
 ];
 
 self.addEventListener("install", (e) => {

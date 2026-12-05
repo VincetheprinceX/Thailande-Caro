@@ -62,7 +62,7 @@
     etapes.find((e) => date >= e.du && date < e.au) ||
     [...etapes].reverse().find((e) => e.au === date && e.pays === paysDe(date)) ||
     null;
-  const photoDe = (date) => etapeDe(date)?.photo || T.infos?.[paysDe(date)]?.photo;
+  const photoDe = (date) => (T.jours || []).find((j) => j.date === date)?.photo || etapeDe(date)?.photo || T.infos?.[paysDe(date)]?.photo;
   // Un séjour appartient au pays de sa dernière nuit (ex. hôtel de Bangkok réservé dès le 2 janv.)
   const derniereNuit = (h) => addDays(h.au, -1);
   const hebergementDe = (e) => (T.reservations?.hebergements || []).find((h) => h.du <= e.du && e.du < h.au);

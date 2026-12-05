@@ -42,6 +42,7 @@ const TRIP = {
   jours: [
     {
       date: "2026-12-10",
+      photo: "img/depart.svg",
       ville: "Paris",
       titre: "Départ !",
       activites: [
