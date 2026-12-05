@@ -65,7 +65,7 @@ const TRIP = {
       ville: "Khao Sok",
       titre: "Le lac Cheow Lan",
       activites: [
-        { heure: "08:45", titre: "Excursion au lac Cheow Lan (bateau partagé)", type: "bateau", note: "Prise en charge à l'hôtel entre 08:45 et 09:15. Arrêt photo au-dessus du lac, puis bateau longtail jusqu'aux pitons de Khao Sam Kler, le site le plus connu du lac. Déjeuner au restaurant flottant, baignade ou kayak sur le lac. Visite de la grotte Diamond Cave (stalactites et stalagmites). Retour à l'hôtel entre 17:00 et 17:30. 2 000 THB par personne ; l'entrée du parc national n'est pas comprise : prévoir du liquide", lieu: "Ratchaprapha Dam, Cheow Lan Lake", gps: [8.9721, 98.8058] },
+        { heure: "08:45", titre: "Excursion au lac Cheow Lan (bateau partagé)", type: "bateau", note: "✅ Réservé. Prise en charge à l'hôtel entre 08:45 et 09:15. Arrêt photo au-dessus du lac, puis bateau longtail jusqu'aux pitons de Khao Sam Kler, le site le plus connu du lac. Déjeuner au restaurant flottant, baignade ou kayak sur le lac. Visite de la grotte Diamond Cave (stalactites et stalagmites). Retour à l'hôtel entre 17:00 et 17:30. 2 000 THB par personne ; l'entrée du parc national n'est pas comprise : prévoir du liquide", lieu: "Ratchaprapha Dam, Cheow Lan Lake", gps: [8.9721, 98.8058] },
         { titre: "À emporter pour le lac", type: "bagages", note: "Maillot de bain, serviette, crème solaire, anti-moustique, chapeau, sandales qui vont dans l'eau, pochette étanche pour les téléphones" },
         { titre: "Dîner", type: "repas" },
       ],
@@ -184,7 +184,6 @@ const TRIP = {
     { icone: "🏦", date: "2026-12-07", titre: "Prévenir la banque du voyage à l'étranger", detail: "Signaler le séjour en Thaïlande du 10 au 20 déc. (dans l'appli ou auprès du conseiller) pour éviter un blocage de carte. En profiter pour vérifier les plafonds de paiement et de retrait à l'étranger, et les frais par retrait." },
     { icone: "📱", date: "2026-12-08", titre: "Prendre un forfait téléphone pour la Thaïlande", detail: "La Thaïlande est hors de l'Union européenne : sans option, l'internet mobile coûte très cher. Au choix : option internationale chez son opérateur, eSIM à installer avant le départ, ou carte SIM thaïe à l'aéroport de Phuket (passeport demandé). Vérifier avant que le téléphone accepte les eSIM ou une autre carte SIM." },
     { icone: "✈️", date: "2026-12-09", titre: "Enregistrement en ligne Air France", detail: "Vol AF156 du 10 déc. : ouvert 30 h avant le vol (le 9 vers 10:00), sur airfrance.fr ou l'appli. Choisir les sièges." },
-    { icone: "🛶", date: "2026-12-12", titre: "Réserver l'excursion du lac Cheow Lan", detail: "Excursion choisie : « 1 Day Tour Cheow Larn Lake – shared boat tour », 2 000 THB par personne, prise en charge à l'hôtel entre 08:45 et 09:15. Entrée du parc national en plus." },
     { icone: "🚐", date: "2026-12-13", titre: "Réserver le transfert Khao Sok → Railay", detail: "Minivan jusqu'à l'embarcadère (Ao Nang ou Ao Nam Mao), puis bateau longtail jusqu'à Railay. Départ vers 12:00 après le check-out." },
     { icone: "🚤", date: "2026-12-16", titre: "Réserver le bateau Railay → Koh Yao Yai", detail: "Voir le point à vérifier : transfert de l'hôtel ou speedboat partagé." },
     { icone: "🚤", date: "2026-12-19", titre: "Réserver le retour Koh Yao Yai → Phuket", detail: "Demander à Koh Yao Yai Village : speedboat jusqu'à Phuket et taxi jusqu'au Himaphan Boutique Resort, à côté de l'aéroport." },
@@ -253,7 +252,9 @@ const TRIP = {
     transports: [
       { titre: "Minivan aéroport de Phuket → Magical Mountain View Resort", date: "2026-12-11", statut: "Réservé", detail: "Prise en charge à l'aéroport de Phuket après le vol AF156 (atterrissage 09:25), environ 2 h 30 à 3 h de route jusqu'à Khao Sok." },
     ],
-    activites: [],
+    activites: [
+      { titre: "Excursion au lac Cheow Lan (bateau partagé)", date: "2026-12-12", heure: "08:45", statut: "Réservé", detail: "« 1 Day Tour Cheow Larn Lake – shared boat tour ». Prise en charge à l'hôtel entre 08:45 et 09:15, retour entre 17:00 et 17:30. 2 000 THB par personne ; entrée du parc national non comprise (prévoir du liquide).", lieu: "Ratchaprapha Dam, Cheow Lan Lake" },
+    ],
   },
 
   // Infos pratiques (onglet "Infos")
