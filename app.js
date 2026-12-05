@@ -200,6 +200,40 @@
       </section>`;
   };
 
+  // ---------- Bingo des saveurs (sur ce téléphone) ----------
+  const BINGO_KEY = "carnet-thailande-bingo";
+  const bingoCoche = () => { try { return JSON.parse(localStorage.getItem(BINGO_KEY)) || {}; } catch { return {}; } };
+  const LIGNES = [
+    [0, 1, 2, 3], [4, 5, 6, 7], [8, 9, 10, 11], [12, 13, 14, 15],
+    [0, 4, 8, 12], [1, 5, 9, 13], [2, 6, 10, 14], [3, 7, 11, 15],
+    [0, 5, 10, 15], [3, 6, 9, 12],
+  ];
+  const bingoEtat = () => {
+    const cases = (T.bingo || []).slice(0, 16), c = bingoCoche();
+    const ok = cases.map((x) => !!c[x.nom]);
+    const lignes = cases.length === 16 ? LIGNES.filter((l) => l.every((i) => ok[i])).length : 0;
+    return { cases, ok, n: ok.filter(Boolean).length, lignes };
+  };
+  const bingoMessage = ({ n, lignes, cases }) =>
+    n === cases.length ? "🏆 Carton plein ! Vous avez tout goûté."
+    : lignes ? `🎉 Bingo ! ${lignes} ligne${lignes > 1 ? "s" : ""} complète${lignes > 1 ? "s" : ""}.`
+    : n ? "Encore un effort : une ligne complète, et c'est bingo !"
+    : "Touchez une case à chaque nouvelle saveur goûtée.";
+  const bingoHTML = () => {
+    const e = bingoEtat();
+    if (!e.cases.length) return "";
+    return `
+        <section id="bingo">
+          <div class="section-head"><h2>🍜 Bingo des saveurs</h2><span class="muted" data-bingo-compte>${e.n} / ${e.cases.length}</span></div>
+          <div class="bingo-grille">${e.cases.map((x, i) => `
+            <button type="button" class="bingo-case${e.ok[i] ? " on" : ""}" data-bingo="${esc(x.nom)}" aria-pressed="${e.ok[i]}">
+              <span class="bingo-emoji" aria-hidden="true">${x.emoji}</span><span class="bingo-nom">${esc(x.nom)}</span>
+            </button>`).join("")}</div>
+          <p class="bingo-msg${e.lignes ? " gagne" : ""}" data-bingo-msg>${bingoMessage(e)}</p>
+          <p class="muted small">Chacun coche sur son téléphone : comparez vos grilles ! Descriptions dans l'onglet Infos.</p>
+        </section>`;
+  };
+
   // ---------- Rappels en haut de l'app ----------
   const rappelHTML = () => {
     const t = todayISO();
@@ -557,6 +591,8 @@
             }).join("")}
           </div>
         </section>
+
+        ${bingoHTML()}
 
         ${notice()}
 
@@ -961,6 +997,20 @@
     }
     if (e.target.closest("[data-valise-reset]")) {
       if (confirm("Tout décocher ?")) { valiseSave({}); render({ keepScroll: true }); }
+      return;
+    }
+    const bc = e.target.closest("[data-bingo]");
+    if (bc) {
+      const c = bingoCoche(), k = bc.dataset.bingo, avant = bingoEtat().lignes;
+      if (c[k]) delete c[k]; else c[k] = true;
+      try { localStorage.setItem(BINGO_KEY, JSON.stringify(c)); } catch { /* stockage indisponible */ }
+      bc.classList.toggle("on", !!c[k]);
+      bc.setAttribute("aria-pressed", String(!!c[k]));
+      const etat = bingoEtat(), msg = document.querySelector("[data-bingo-msg]");
+      document.querySelector("[data-bingo-compte]").textContent = `${etat.n} / ${etat.cases.length}`;
+      msg.textContent = bingoMessage(etat);
+      msg.classList.toggle("gagne", etat.lignes > 0);
+      if (etat.lignes > avant) { msg.classList.remove("fete"); void msg.offsetWidth; msg.classList.add("fete"); }
       return;
     }
     const partager = e.target.closest("[data-partager-avis]");

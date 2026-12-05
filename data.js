@@ -193,6 +193,26 @@ const TRIP = {
     { icone: "🏝️", date: "2026-12-18", titre: "Excursion dans la baie de Phang Nga", detail: "À réserver avec l'hôtel en arrivant à Koh Yao Yai (îles Hong, James Bond Island, Koh Panyee selon l'excursion)." },
   ],
 
+  // Bingo des saveurs (accueil) : 16 cases, 4 × 4, cochées sur le téléphone de chacun
+  bingo: [
+    { emoji: "🍜", nom: "Pad thaï" },
+    { emoji: "🍲", nom: "Tom yum" },
+    { emoji: "🍛", nom: "Curry massaman" },
+    { emoji: "🥬", nom: "Curry vert" },
+    { emoji: "🥗", nom: "Som tam" },
+    { emoji: "🍚", nom: "Khao pad (riz sauté)" },
+    { emoji: "🍢", nom: "Satay" },
+    { emoji: "🍝", nom: "Mee hokkien" },
+    { emoji: "🐟", nom: "Poisson grillé" },
+    { emoji: "🦐", nom: "Crevettes grillées" },
+    { emoji: "🥭", nom: "Riz gluant à la mangue" },
+    { emoji: "🫓", nom: "Roti banane" },
+    { emoji: "🥥", nom: "Noix de coco fraîche" },
+    { emoji: "🧋", nom: "Cha yen (thé glacé)" },
+    { emoji: "🥤", nom: "Shake de fruits" },
+    { emoji: "🍍", nom: "Ananas de Phuket" },
+  ],
+
   // Check-list à cocher (onglet "À faire") : chacun coche sur son téléphone
   valise: [
     { items: ["Carte d'arrivée TDAC remplie (formalité d'entrée en Thaïlande)", "Enregistrement en ligne du vol aller AF156 fait", "Enregistrement en ligne du vol retour AF157 fait"] },
@@ -281,7 +301,7 @@ const TRIP = {
         { titre: "Argent", lignes: ["Frais fixes à chaque retrait (environ 220 THB) : retirer de grosses sommes d'un coup", "Garder du liquide pour les bateaux, taxis et petits restaurants", "Négocier dans les marchés", "Pourboire apprécié mais pas obligatoire"] },
         { titre: "Météo en décembre", lignes: ["Saison sèche sur la mer d'Andaman : soleil, mer calme et claire", "Environ 25 à 32 °C", "Soleil très fort : crème solaire et chapeau, même par temps voilé"] },
         { titre: "Savoir-vivre", lignes: ["Épaules et genoux couverts dans les temples", "Koh Yao Yai est une île surtout musulmane : tenue correcte en dehors de la plage, alcool discret", "Ne jamais critiquer la famille royale", "Ne pas toucher la tête des gens"] },
-        { titre: "Spécialités à goûter", lignes: ["Pad thaï : nouilles de riz sautées, crevettes ou poulet, cacahuètes", "Tom yum goong : soupe épicée et acidulée aux crevettes, citronnelle et galanga", "Massaman : curry doux aux cacahuètes et pommes de terre, d'origine musulmane, très présent dans le Sud", "Gaeng som et curry jaune du Sud (gaeng lueang) : au poisson, très relevés", "Som tam : salade de papaye verte (demander « mai phet » pour moins épicé)", "Poisson et fruits de mer grillés au bord de l'eau, à Railay et Koh Yao Yai", "Khao niao mamuang : riz gluant à la mangue et au lait de coco"] },
+        { titre: "Spécialités à goûter", lignes: ["Pad thaï : nouilles de riz sautées, crevettes ou poulet, cacahuètes", "Tom yum goong : soupe épicée et acidulée aux crevettes, citronnelle et galanga", "Massaman : curry doux aux cacahuètes et pommes de terre, d'origine musulmane, très présent dans le Sud", "Gaeng som et curry jaune du Sud (gaeng lueang) : au poisson, très relevés", "Som tam : salade de papaye verte (demander « mai phet » pour moins épicé)", "Curry vert (gaeng khiao wan) : au lait de coco et basilic thaï, souvent bien relevé", "Khao pad : riz sauté, simple et jamais trop épicé", "Satay : brochettes marinées, sauce aux cacahuètes", "Poisson et fruits de mer grillés au bord de l'eau, à Railay et Koh Yao Yai", "Khao niao mamuang : riz gluant à la mangue et au lait de coco"] },
         { titre: "Spécialités de Phuket", lignes: ["Mee hokkien : nouilles jaunes sautées aux fruits de mer", "Moo hong : porc braisé au poivre noir et à la sauce soja", "Khanom jeen : vermicelles de riz servis avec un curry, souvent au petit-déjeuner", "Ananas de Phuket, petit et très sucré"] },
         { titre: "À boire et en dessert", lignes: ["Noix de coco fraîche, à boire à la paille", "Cha yen : thé glacé au lait, orange vif", "Shakes de fruits frais : mangue, ananas, fruit de la passion", "Roti : crêpe à la banane et au lait concentré, sur les stands de rue", "Sur Koh Yao Yai, île surtout musulmane : cuisine halal, peu de porc et d'alcool"] },
         { titre: "Santé", lignes: ["Boire de l'eau en bouteille", "Anti-moustique, surtout à Khao Sok le soir", "Bien s'hydrater avec la chaleur"] },

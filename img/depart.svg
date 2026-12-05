@@ -2,23 +2,23 @@
   <!-- Illustration « Départ » dessinée pour le carnet (pas de droits tiers) -->
   <defs>
     <linearGradient id="ciel" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#2b2d6e"/>
-      <stop offset=".38" stop-color="#7a4fa3"/>
-      <stop offset=".66" stop-color="#ef7f8a"/>
-      <stop offset="1" stop-color="#ffc27a"/>
+      <stop offset="0" stop-color="#062c33"/>
+      <stop offset=".4" stop-color="#0b6f80"/>
+      <stop offset=".72" stop-color="#3fb3c2"/>
+      <stop offset="1" stop-color="#bfeef0"/>
     </linearGradient>
     <radialGradient id="halo" cx=".5" cy=".5" r=".5">
-      <stop offset="0" stop-color="#fff3c4" stop-opacity=".9"/>
-      <stop offset=".45" stop-color="#ffd98a" stop-opacity=".35"/>
-      <stop offset="1" stop-color="#ffd98a" stop-opacity="0"/>
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".85"/>
+      <stop offset=".45" stop-color="#dff7f6" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#dff7f6" stop-opacity="0"/>
     </radialGradient>
     <linearGradient id="soleil" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#fff6d6"/>
-      <stop offset="1" stop-color="#ffc56b"/>
+      <stop offset="0" stop-color="#fffbea"/>
+      <stop offset="1" stop-color="#f5dc8f"/>
     </linearGradient>
     <linearGradient id="mer" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#2f6f8f"/>
-      <stop offset="1" stop-color="#123a52"/>
+      <stop offset="0" stop-color="#0b8a8f"/>
+      <stop offset="1" stop-color="#05343c"/>
     </linearGradient>
     <linearGradient id="trainee" x1="1" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#fff" stop-opacity=".9"/>
@@ -29,7 +29,7 @@
       <stop offset="1" stop-color="#e4e9f2"/>
     </linearGradient>
     <filter id="ombre" x="-30%" y="-30%" width="160%" height="160%">
-      <feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#1b1446" flood-opacity=".45"/>
+      <feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#03252b" flood-opacity=".45"/>
     </filter>
   </defs>
 
@@ -44,33 +44,33 @@
   <!-- Soleil couchant sur la mer -->
   <circle cx="600" cy="610" r="330" fill="url(#halo)"/>
   <circle cx="600" cy="610" r="120" fill="url(#soleil)"/>
-  <g fill="#ef7f8a" opacity=".55">
+  <g fill="#3fb3c2" opacity=".55">
     <rect x="470" y="560" width="260" height="7" rx="3.5"/>
     <rect x="480" y="582" width="240" height="9" rx="4.5"/>
   </g>
 
   <!-- Nuages stylisés -->
-  <g fill="#ffd2c2" opacity=".85">
+  <g fill="#ffffff" opacity=".7">
     <rect x="60" y="440" width="300" height="34" rx="17"/>
     <rect x="130" y="414" width="160" height="34" rx="17"/>
     <rect x="860" y="470" width="300" height="30" rx="15"/>
     <rect x="930" y="446" width="150" height="30" rx="15"/>
   </g>
-  <g fill="#f7b3b8" opacity=".6">
+  <g fill="#dff7f6" opacity=".5">
     <rect x="250" y="520" width="200" height="22" rx="11"/>
     <rect x="780" y="535" width="170" height="20" rx="10"/>
   </g>
 
   <!-- Mer -->
   <rect y="640" width="1200" height="160" fill="url(#mer)"/>
-  <g fill="#ffd98a" opacity=".75">
+  <g fill="#f5dc8f" opacity=".7">
     <rect x="520" y="660" width="160" height="5" rx="2.5"/>
     <rect x="545" y="684" width="110" height="5" rx="2.5"/>
     <rect x="570" y="708" width="60" height="5" rx="2.5"/>
   </g>
 
   <!-- Palmiers en silhouette (Thaïlande) -->
-  <g fill="#1d1638">
+  <g fill="#04232a">
     <path d="M70 800 C82 700 96 610 120 530 L132 534 C112 612 100 702 94 800 Z"/>
     <path d="M126 532 C80 500 40 505 6 530 C46 512 86 515 126 540 Z"/>
     <path d="M126 532 C112 488 82 464 40 460 C82 478 104 502 120 540 Z"/>
@@ -102,7 +102,7 @@
     <!-- fuselage -->
     <path d="M-180 0 C-180 -12 -168 -17 -150 -17 L160 -17 C196 -17 222 -9 230 0 C222 9 196 17 160 17 L-150 17 C-168 17 -180 12 -180 0 Z" fill="url(#corps)"/>
     <!-- liseré couleur et cockpit -->
-    <path d="M-160 -3 L180 -3 L180 3 L-160 3 Z" fill="#ef7f8a" opacity=".7"/>
-    <path d="M196 -8 C210 -6 220 -3 224 0 C220 3 210 6 196 8 Z" fill="#2b2d6e" opacity=".75"/>
+    <path d="M-160 -3 L180 -3 L180 3 L-160 3 Z" fill="#0b8a8f" opacity=".85"/>
+    <path d="M196 -8 C210 -6 220 -3 224 0 C220 3 210 6 196 8 Z" fill="#062c33" opacity=".75"/>
   </g>
 </svg>
