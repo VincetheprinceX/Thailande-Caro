@@ -1,0 +1,35 @@
+# Carnet de voyage Thaïlande : consignes pour Claude
+
+App web pour téléphone (PWA), en français, pour le voyage de Caroline, Mathilde et leurs parents en Thaïlande, du 10 au 20 décembre 2026 : Khao Sok → Railay → Koh Yao Yai → Phuket (Nai Yang). Vols Air France AF156 / AF157, Paris CDG ⇄ Phuket.
+
+- En ligne : https://vincetheprincex.github.io/Thailande-Caro/ (GitHub Pages, branche `main`, dossier racine).
+- Les voyageurs lisent l'app. Seules les personnes qui ont accès au dépôt la modifient, en demandant les changements à Claude.
+- Réponds en français.
+
+## Fichiers
+
+- `data.js` : **tout le contenu** (étapes, programme jour par jour, réservations, À faire, infos pratiques, carnet photo). C'est presque toujours le seul fichier à modifier.
+- `index.html`, `styles.css`, `app.js` : structure, design et logique. Un seul pays (`paysDe()` renvoie toujours `"thailande"`) : le code vient d'un carnet Japon & Thaïlande qui avait un bouton pour changer de pays.
+- `sw.js` : mode hors-ligne. Les fichiers de `SHELL` doivent tous exister, sinon le mode hors-ligne ne s'installe pas.
+- `img/` : photos des étapes, `icons/` : icône de l'app (photo de Railay), `img/apercu.jpg` : aperçu du lien (1200 × 630).
+- `outils/ajouter_photos.py` : prépare les photos du carnet (voir plus bas).
+
+## Publier une modification
+
+1. Modifier `data.js` (ou un autre fichier).
+2. **Augmenter `VERSION` dans `sw.js`** (`"v4"` → `"v5"`…) : sinon les téléphones gardent l'ancienne version en cache.
+3. Vérifier en local : `python -m http.server 8791`, puis http://localhost:8791 en taille téléphone.
+4. `git commit` puis `git push` : le site est à jour 1 à 2 minutes plus tard.
+
+## Règles de contenu
+
+- **Le site est public** : prénoms seulement, jamais de nom de famille, d'e-mail, de numéro de passeport, de carte bancaire ni de code. Pour une référence de réservation, ne garder que la fin (`•••8107`).
+- Dates au format `"AAAA-MM-JJ"`, heures `"HH:MM"`, en heure locale.
+- Ce qui n'est pas encore réservé (transferts, bateaux, excursions) va dans `aFaire`. Les questions à trancher vont dans `aVerifier`. Une fois réglé, supprimer le point ou mettre `fait: true` : il disparaît de l'app.
+- Ne pas multiplier les ⚠️ : seulement pour un vrai risque (rater un vol ou un bateau, mauvais aéroport, enregistrement qui ferme). Une petite marge sur un horaire n'en mérite pas.
+- Quand une réservation arrive (capture d'écran, e-mail), mettre à jour à la fois le programme du jour (`jours`), la réservation (`reservations`) et retirer la tâche correspondante de `aFaire`.
+
+## Photos
+
+- Photos des étapes : licences libres uniquement, avec le crédit dans `infos.thailande.credits` (onglet Infos) et dans le README. Bonne source : l'API Openverse (`api.openverse.org`) qui donne des photos Flickr en CC BY / CC BY-SA. Wikimedia Commons limite fortement les téléchargements (erreur 429, attendre 10 min) : une photo à la fois, avec des pauses. Unsplash bloque les scripts.
+- Carnet photo pendant le voyage : `python outils/ajouter_photos.py 2026-12-12 IMG_1.jpg IMG_2.jpg` réduit les photos, crée les miniatures et retire la position GPS. Puis ajouter dans `journal` (data.js) l'entrée affichée par le script, avec un petit texte du jour.

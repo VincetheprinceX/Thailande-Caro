@@ -19,6 +19,7 @@ Une app web pour téléphone (PWA). Il suffit d'un lien pour l'ouvrir, elle s'in
 | `photos/` | Nos photos du carnet, un sous-dossier par jour (créé par `outils/ajouter_photos.py`) |
 | `outils/ajouter_photos.py` | Prépare les photos du jour : `python outils/ajouter_photos.py 2026-12-12 IMG_1.jpg IMG_2.jpg` (taille réduite, miniature, GPS et métadonnées retirés), puis ajouter les lignes affichées dans `journal` (data.js) |
 | `manifest.webmanifest`, `icons/` | Installation sur l'écran d'accueil |
+| `CLAUDE.md` | Consignes pour Claude Code : à lire par toute personne qui reprend l'app avec Claude |
 
 ## Mettre l'app en ligne (GitHub Pages, gratuit)
 
