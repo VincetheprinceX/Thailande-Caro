@@ -15,6 +15,7 @@ const TRIP = {
   // tache : titre d'une tâche de aFaire ; quand elle passe à fait: true, le rappel disparaît.
   rappels: [
     { du: "2026-12-01", au: "2026-12-10", texte: "🛂 Le 8 décembre : remplir la carte d'arrivée TDAC, une par personne", tache: "Carte d'arrivée en ligne (TDAC)" },
+    { du: "2026-12-17", au: "2026-12-20", texte: "✈️ Vol retour AF157 : enregistrement en ligne le 19 déc. à partir de 05:55 (heure de Thaïlande)", tache: "Enregistrement en ligne du vol retour AF157" },
   ],
   bandeau: "Programme en cours de préparation : certains transferts et excursions ne sont pas encore réservés (voir l'onglet À faire).",
 
@@ -159,8 +160,8 @@ const TRIP = {
       activites: [
         { heure: "08:30", titre: "Check-out du Himaphan Boutique Resort", type: "hotel", note: "Départ possible jusqu'à 13:00, mais on part tôt pour le vol. L'aéroport est à quelques minutes" },
         { heure: "08:55", titre: "Arrivée à l'aéroport de Phuket, terminal international", type: "transport", note: "3 h avant le vol" },
-        { heure: "11:55", titre: "Vol AF157 Phuket → Paris CDG", type: "vol", note: "Air France · Boeing 777-300 · environ 13 h 20 de vol" },
-        { heure: "19:15", titre: "Arrivée à Paris CDG, terminal 2E", type: "vol", note: "Heure de Paris, le même jour" },
+        { heure: "11:55", titre: "Vol AF157 Phuket → Paris CDG", type: "vol", note: "Air France · Boeing 777-300 · environ 13 h 10 de vol. Départ du terminal international (I)" },
+        { heure: "19:05", titre: "Arrivée à Paris CDG, terminal 2E", type: "vol", note: "Heure de Paris, le même jour" },
       ],
     },
   ],
@@ -183,7 +184,8 @@ const TRIP = {
     { icone: "🛂", date: "2026-12-08", titre: "Carte d'arrivée en ligne (TDAC)", detail: "À faire le 8 décembre : obligatoire pour entrer en Thaïlande, un formulaire par personne, accepté seulement dans les 3 jours avant l'arrivée (pas avant le 8 déc.). Gratuit, uniquement sur le site officiel tdac.immigration.go.th : attention aux faux sites payants. Pour remplir : Nationality → « FRA : FRENCH » ; Country of Residence → « FRA : FRENCH REPUBLIC » ; City/State of Residence → la région où l'on habite. Garder le QR code reçu sur le téléphone." },
     { icone: "🏦", date: "2026-12-07", titre: "Prévenir la banque du voyage à l'étranger", detail: "Signaler le séjour en Thaïlande du 10 au 20 déc. (dans l'appli ou auprès du conseiller) pour éviter un blocage de carte. En profiter pour vérifier les plafonds de paiement et de retrait à l'étranger, et les frais par retrait." },
     { icone: "📱", date: "2026-12-08", titre: "Prendre un forfait téléphone pour la Thaïlande", detail: "La Thaïlande est hors de l'Union européenne : sans option, l'internet mobile coûte très cher. Au choix : option internationale chez son opérateur, eSIM à installer avant le départ, ou carte SIM thaïe à l'aéroport de Phuket (passeport demandé). Vérifier avant que le téléphone accepte les eSIM ou une autre carte SIM." },
-    { icone: "✈️", date: "2026-12-09", titre: "Enregistrement en ligne Air France", detail: "Vol AF156 du 10 déc. : ouvert 30 h avant le vol (le 9 vers 10:00), sur airfrance.fr ou l'appli. Choisir les sièges." },
+    { icone: "✈️", date: "2026-12-09", titre: "Enregistrement en ligne du vol aller AF156", detail: "Vol AF156 du 10 déc. : ouvert 30 h avant le vol (le 9 vers 10:00), sur airfrance.fr ou l'appli. Choisir les sièges." },
+    { icone: "✈️", date: "2026-12-19", titre: "Enregistrement en ligne du vol retour AF157", detail: "Vol AF157 du 20 déc. à 11:55 : ouvert 30 h avant, soit le 19 déc. à partir de 05:55 heure de Thaïlande (le 18 à 23:55 heure de Paris). Sur airfrance.fr ou l'appli, avant de quitter Koh Yao Yai. Choisir les sièges et garder les cartes d'embarquement sur le téléphone." },
     { icone: "🚐", date: "2026-12-13", titre: "Réserver le transfert Khao Sok → Railay", detail: "Minivan jusqu'à l'embarcadère (Ao Nang ou Ao Nam Mao), puis bateau longtail jusqu'à Railay. Départ vers 12:00 après le check-out." },
     { icone: "🚤", date: "2026-12-16", titre: "Réserver le bateau Railay → Koh Yao Yai", detail: "Voir le point à vérifier : transfert de l'hôtel ou speedboat partagé." },
     { icone: "🚤", date: "2026-12-19", titre: "Réserver le retour Koh Yao Yai → Phuket", detail: "Demander à Koh Yao Yai Village : speedboat jusqu'à Phuket et taxi jusqu'au Himaphan Boutique Resort, à côté de l'aéroport." },
@@ -209,7 +211,7 @@ const TRIP = {
         compagnie: "Air France",
         segments: [
           { vol: "AF156", de: "Paris CDG", deTerm: "T2E", depart: "2026-12-10 15:50", a: "Phuket HKT", aTerm: "Intern.", arrivee: "2026-12-11 09:25" },
-          { vol: "AF157", de: "Phuket HKT", deTerm: "Intern.", depart: "2026-12-20 11:55", a: "Paris CDG", aTerm: "T2E", arrivee: "2026-12-20 19:15" },
+          { vol: "AF157", de: "Phuket HKT", deTerm: "Intern.", depart: "2026-12-20 11:55", a: "Paris CDG", aTerm: "T2E", arrivee: "2026-12-20 19:05" },
         ],
         note: "Boeing 777-300, classe Economy. Enregistrement en ligne 30 h avant chaque vol sur airfrance.fr ou l'appli.",
       },
