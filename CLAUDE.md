@@ -28,6 +28,8 @@ App web pour téléphone (PWA), en français, pour le voyage de Caroline, Mathil
 - Rappels en haut de toutes les pages : `rappels` (data.js), affichés entre `du` et `au`, et retirés dès que la tâche liée (`tache`) passe à `fait: true`.
 - Notes de 0 à 5 étoiles (sans commentaire) sur toutes les activités, repas et hôtels, visibles dès avant le voyage : gardées seulement sur le téléphone de chacun (localStorage), partageables depuis l'onglet Infos. Pour noter un restaurant, l'ajouter dans `jours` avec `type: "repas"`.
 - Météo : lue en direct sur l'API gratuite Open-Meteo (sans clé) pour les coordonnées `gps` de chaque étape, au plus toutes les 3 h, gardée sur le téléphone pour le hors-ligne. Affichée tout en bas de l'accueil (« Météo des étapes ») et en haut de chaque jour du programme. Rien à mettre à jour à la main.
+- Valise à cocher : liste `valise` (data.js), cochée sur le téléphone de chacun (onglet À faire).
+- Coucher du soleil : calculé dans l'app à partir des coordonnées `gps` des étapes (en haut de chaque jour et sur les cartes des étapes) : ne pas écrire d'heure à la main dans les notes.
 - Ne pas multiplier les ⚠️ : seulement pour un vrai risque (rater un vol ou un bateau, mauvais aéroport, enregistrement qui ferme). Une petite marge sur un horaire n'en mérite pas.
 - Quand une réservation arrive (capture d'écran, e-mail), mettre à jour à la fois le programme du jour (`jours`), la réservation (`reservations`) et retirer la tâche correspondante de `aFaire`.
 

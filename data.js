@@ -80,7 +80,7 @@ const TRIP = {
         { heure: "12:00", titre: "Transfert en minivan vers Krabi", type: "transport", note: "⚠️ Pas encore réservé. Environ 2 h 30 à 3 h de route jusqu'à l'embarcadère : Ao Nang ou Ao Nam Mao (voir À vérifier). Il n'y a pas de route jusqu'à Railay, la fin du trajet se fait en bateau" },
         { heure: "15:00", titre: "Bateau longtail jusqu'à Railay", type: "bateau", note: "Environ 15 min. Depuis Ao Nang : arrivée sur la plage de Railay West, on descend du bateau dans l'eau avec les valises. Depuis Ao Nam Mao : arrivée au ponton de Railay East, plus pratique avec des bagages" },
         { heure: "15:30", titre: "Installation au Railay Phutawan Resort", type: "hotel", note: "Arrivée à partir de 14:00. L'hôtel est sur la colline entre les deux plages : environ 10 min à pied de Railay West et 5 à 7 min de Railay East", lieu: "Railay Phutawan Resort, 516 Moo 2, Railay Beach, Ao Nang, Krabi", gps: [8.0149, 98.8416] },
-        { heure: "18:00", titre: "Coucher de soleil sur la plage de Railay West", type: "plage", note: "Le soleil se couche vers 18:15, derrière les îles", lieu: "Railay West Beach", gps: [8.0118, 98.8372] },
+        { heure: "18:00", titre: "Coucher de soleil sur la plage de Railay West", type: "plage", note: "Le soleil se couche vers 18:10, derrière les îles", lieu: "Railay West Beach", gps: [8.0118, 98.8372] },
         { titre: "Dîner à Railay", type: "repas" },
       ],
     },
@@ -147,7 +147,7 @@ const TRIP = {
         { titre: "Check-out du Koh Yao Yai Village", type: "hotel", note: "Départ entre 8:00 et 12:00" },
         { titre: "Bateau Koh Yao Yai → Phuket, puis taxi jusqu'à l'hôtel", type: "bateau", note: "⚠️ Pas encore réservé : demander à l'hôtel. Speedboat d'environ 30 à 40 min jusqu'à Phuket (embarcadère de Bang Rong ou Ao Po), puis environ 30 min de taxi jusqu'à l'hôtel, à côté de l'aéroport" },
         { heure: "14:00", titre: "Installation au Himaphan Boutique Resort", type: "hotel", note: "Arrivée à partir de 14:00. À moins de 1 km de l'aéroport : parfait pour le vol du lendemain", lieu: "Himaphan Boutique Resort, 60/16 Soi Naiyang 16, Sakhu, Thalang, Phuket", gps: [8.1010, 98.3050] },
-        { heure: "17:00", titre: "Plage de Nai Yang et coucher de soleil", type: "plage", note: "Environ 3 km de l'hôtel, 5 à 10 min en taxi ou Grab. Plage calme bordée de filaos. Coucher de soleil vers 18:20", lieu: "Nai Yang Beach, Phuket", gps: [8.0904, 98.2977] },
+        { heure: "17:00", titre: "Plage de Nai Yang et coucher de soleil", type: "plage", note: "Environ 3 km de l'hôtel, 5 à 10 min en taxi ou Grab. Plage calme bordée de filaos. Coucher de soleil vers 18:15", lieu: "Nai Yang Beach, Phuket", gps: [8.0904, 98.2977] },
         { titre: "Dîner de poissons et fruits de mer sur la plage", type: "repas", note: "Les petits restaurants les pieds dans le sable de Nai Yang" },
         { titre: "Valises pour le retour", type: "bagages" },
       ],
@@ -188,7 +188,15 @@ const TRIP = {
     { icone: "🚤", date: "2026-12-16", titre: "Réserver le bateau Railay → Koh Yao Yai", detail: "Voir le point à vérifier : transfert de l'hôtel ou speedboat partagé." },
     { icone: "🚤", date: "2026-12-19", titre: "Réserver le retour Koh Yao Yai → Phuket", detail: "Demander à Koh Yao Yai Village : speedboat jusqu'à Phuket et taxi jusqu'au Himaphan Boutique Resort, à côté de l'aéroport." },
     { icone: "🏝️", date: "2026-12-18", titre: "Excursion dans la baie de Phang Nga", detail: "À réserver avec l'hôtel en arrivant à Koh Yao Yai (îles Hong, James Bond Island, Koh Panyee selon l'excursion)." },
-    { icone: "🎒", date: "2026-12-09", titre: "Dans les valises", detail: "Adaptateur de prise, crème solaire, anti-moustique, chapeau, sandales qui vont dans l'eau, pochette étanche, vêtements couvrant épaules et genoux pour les temples et les villages." },
+  ],
+
+  // Valise à cocher (onglet "À faire") : chacun coche sur son téléphone
+  valise: [
+    { groupe: "Papiers", items: ["Passeport (valable encore 6 mois après l'arrivée)", "Cartes bancaires", "QR code de la carte d'arrivée TDAC", "Cartes d'embarquement Air France", "Confirmations des hôtels et excursions sur le téléphone", "Un peu d'euros pour le retour"] },
+    { groupe: "Santé", items: ["Crème solaire", "Après-soleil", "Anti-moustique", "Médicaments personnels et ordonnances", "Petite trousse de secours (pansements, antidiarrhéique, paracétamol)"] },
+    { groupe: "Vêtements", items: ["Maillots de bain", "Sandales qui vont dans l'eau", "Chapeau ou casquette", "Lunettes de soleil", "Tenue couvrant épaules et genoux (temples, Koh Yao Yai)", "Petite laine pour l'avion et la climatisation", "Vêtements légers"] },
+    { groupe: "Électronique", items: ["Adaptateur de prise", "Chargeurs", "Batterie externe", "Pochette étanche pour le téléphone", "Écouteurs pour l'avion"] },
+    { groupe: "Divers", items: ["Petit sac à dos pour les excursions", "Serviette de plage", "Gourde", "Bouchons d'oreilles et masque pour dormir dans l'avion"] },
   ],
 
   // Réservations, affichées dans l'onglet "Réservations"

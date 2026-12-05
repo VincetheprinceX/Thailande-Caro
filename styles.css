@@ -513,3 +513,13 @@ body.lb-open { overflow: hidden; }
 .meteo-lieu { font-weight: 600; }
 .meteo-val { white-space: pre; font-variant-numeric: tabular-nums; }
 .meteo-note { margin: 8px 0 0; }
+
+/* ===== Coucher du soleil ===== */
+.day-hero-sun { display: block; margin-top: 2px; font-size: .88rem; font-weight: 600; opacity: .92; }
+.stop-sun { font-size: .8rem; opacity: .92; }
+
+/* ===== Valise ===== */
+#valise { margin-top: 26px; }
+.valise-groupe { font-size: .95rem; margin: 16px 0 8px; color: var(--accent); }
+.todo li[data-valise] { cursor: pointer; align-items: center; padding: 10px 12px; -webkit-user-select: none; user-select: none; }
+.todo li[data-valise] .todo-mark { width: 24px; height: 24px; }

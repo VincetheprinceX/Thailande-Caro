@@ -155,6 +155,51 @@
     meteoRafraichirPage();
   }
 
+  // ---------- Coucher du soleil (calcul astronomique, marche hors connexion) ----------
+  const RAD = Math.PI / 180;
+  const coucherSoleil = (date, [lat, lon]) => {
+    const [y, m, d] = date.split("-").map(Number);
+    const n = Math.round((Date.UTC(y, m - 1, d, 12) - Date.UTC(2000, 0, 1, 12)) / 86400000);
+    const js = n - lon / 360;
+    const M = (357.5291 + 0.98560028 * js) % 360;
+    const C = 1.9148 * Math.sin(M * RAD) + 0.02 * Math.sin(2 * M * RAD) + 0.0003 * Math.sin(3 * M * RAD);
+    const L = (M + C + 180 + 102.9372) % 360;
+    const jt = 2451545 + js + 0.0053 * Math.sin(M * RAD) - 0.0069 * Math.sin(2 * L * RAD);
+    const dec = Math.asin(Math.sin(L * RAD) * Math.sin(23.4397 * RAD));
+    const w = Math.acos((Math.sin(-0.833 * RAD) - Math.sin(lat * RAD) * Math.sin(dec)) / (Math.cos(lat * RAD) * Math.cos(dec))) / RAD;
+    return new Date((jt + w / 360 - 2440587.5) * 86400000)
+      .toLocaleTimeString("fr-FR", { timeZone: "Asia/Bangkok", hour: "2-digit", minute: "2-digit" });
+  };
+  // Seulement les soirs passés sur place (pas le jour où l'on quitte l'étape)
+  const coucherDe = (date) => {
+    const e = etapeDe(date);
+    return e?.gps && date >= e.du && date < e.au ? coucherSoleil(date, e.gps) : "";
+  };
+
+  // ---------- Valise à cocher (sur ce téléphone) ----------
+  const VALISE_KEY = "carnet-thailande-valise";
+  const valiseCoche = () => { try { return JSON.parse(localStorage.getItem(VALISE_KEY)) || {}; } catch { return {}; } };
+  const valiseSave = (v) => { try { localStorage.setItem(VALISE_KEY, JSON.stringify(v)); } catch { /* stockage indisponible */ } };
+  const valiseHTML = () => {
+    const groupes = T.valise || [];
+    if (!groupes.length) return "";
+    const c = valiseCoche(), tous = groupes.flatMap((g) => g.items);
+    const faits = tous.filter((i) => c[i]).length;
+    return `
+      <section id="valise">
+        <div class="section-head"><h2>🎒 La valise</h2><span class="muted" data-valise-compte>${faits} / ${tous.length}</span></div>
+        <p class="muted small group-sub">Chacun coche sur son téléphone.</p>
+        <div class="progress"><span data-valise-barre style="width:${Math.round((faits / tous.length) * 100)}%"></span></div>
+        ${groupes.map((g) => `
+          <h3 class="valise-groupe">${esc(g.groupe)}</h3>
+          <ul class="todo">${g.items.map((i) => `
+            <li class="${c[i] ? "done" : ""}" data-valise="${esc(i)}" role="checkbox" aria-checked="${!!c[i]}" tabindex="0">
+              <span class="todo-mark">${c[i] ? "✓" : ""}</span><span class="txt">${esc(i)}</span>
+            </li>`).join("")}</ul>`).join("")}
+        ${faits ? `<button type="button" class="chip" data-valise-reset>Tout décocher</button>` : ""}
+      </section>`;
+  };
+
   // ---------- Rappels en haut de l'app ----------
   const rappelHTML = () => {
     const t = todayISO();
@@ -505,6 +550,7 @@
                 <span class="stop-info">
                   <b>${esc(e.ville)}</b>
                   <span>${fmtShort(e.du)} → ${fmtShort(e.au)}</span>
+                  ${e.gps ? `<span class="stop-sun">🌅 Coucher du soleil vers ${coucherSoleil(e.du, e.gps)}</span>` : ""}
                   ${h ? `<span class="stop-hotel">🏨 ${esc(h.titre)}</span>` : ""}
                 </span>
               </a>`;
@@ -563,6 +609,7 @@
           <h1>${esc(titre)}</h1>
           ${jour?.ville || e ? `<span class="day-hero-city">📍 ${esc(jour?.ville || e.ville)}</span>` : ""}
           ${etapeDe(sel) ? `<span class="day-hero-meteo" data-meteo="${sel}">${meteoCourt(sel)}</span>` : ""}
+          ${coucherDe(sel) ? `<span class="day-hero-sun">🌅 Coucher du soleil ${coucherDe(sel)}</span>` : ""}
           ${lieuxCarte.some((a) => a.date === sel) ? `<a class="day-hero-map" href="#/carte/${sel}">🗺️ Carte du jour</a>` : ""}
         </div>
       </section>
@@ -673,6 +720,7 @@
           ${group("À faire", "À réserver, acheter ou préparer", faire, "do")}
           <p class="credits">Chaque point disparaît de la liste une fois réglé.</p>`
         : `<div class="all-done">🎉<h2>Tout est prêt pour la Thaïlande !</h2><p class="muted">Plus rien à vérifier ni à faire.</p></div>`}
+        ${valiseHTML()}
       </div>`;
   }
 
@@ -896,6 +944,23 @@
         if (i > 0) b.textContent = on ? "★" : "☆";
       });
       avisMaj(box.dataset.avis, "note", note);
+      return;
+    }
+    const it = e.target.closest("[data-valise]");
+    if (it) {
+      const c = valiseCoche(), k = it.dataset.valise;
+      if (c[k]) delete c[k]; else c[k] = true;
+      valiseSave(c);
+      it.classList.toggle("done", !!c[k]);
+      it.setAttribute("aria-checked", String(!!c[k]));
+      it.querySelector(".todo-mark").textContent = c[k] ? "✓" : "";
+      const tous = (T.valise || []).flatMap((g) => g.items), faits = tous.filter((i) => c[i]).length;
+      document.querySelector("[data-valise-compte]").textContent = `${faits} / ${tous.length}`;
+      document.querySelector("[data-valise-barre]").style.width = `${Math.round((faits / tous.length) * 100)}%`;
+      return;
+    }
+    if (e.target.closest("[data-valise-reset]")) {
+      if (confirm("Tout décocher dans la valise ?")) { valiseSave({}); render({ keepScroll: true }); }
       return;
     }
     const partager = e.target.closest("[data-partager-avis]");
