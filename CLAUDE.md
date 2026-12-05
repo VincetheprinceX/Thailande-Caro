@@ -8,11 +8,10 @@ App web pour téléphone (PWA), en français, pour le voyage de Caroline, Mathil
 
 ## Fichiers
 
-- `data.js` : **tout le contenu** (étapes, programme jour par jour, réservations, À faire, infos pratiques, carnet photo). C'est presque toujours le seul fichier à modifier.
+- `data.js` : **tout le contenu** (étapes, programme jour par jour, réservations, À faire, infos pratiques, heure de décollage pour le décompte de l'accueil). C'est presque toujours le seul fichier à modifier.
 - `index.html`, `styles.css`, `app.js` : structure, design et logique. Un seul pays (`paysDe()` renvoie toujours `"thailande"`) : le code vient d'un carnet Japon & Thaïlande qui avait un bouton pour changer de pays.
 - `sw.js` : mode hors-ligne. Les fichiers de `SHELL` doivent tous exister, sinon le mode hors-ligne ne s'installe pas.
 - `img/` : photos des étapes, `icons/` : icône de l'app (photo de Railay), `img/apercu.jpg` : aperçu du lien (1200 × 630).
-- `outils/ajouter_photos.py` : prépare les photos du carnet (voir plus bas).
 
 ## Publier une modification
 
@@ -32,4 +31,4 @@ App web pour téléphone (PWA), en français, pour le voyage de Caroline, Mathil
 ## Photos
 
 - Photos des étapes : licences libres uniquement, avec le crédit dans `infos.thailande.credits` (onglet Infos) et dans le README. Bonne source : l'API Openverse (`api.openverse.org`) qui donne des photos Flickr en CC BY / CC BY-SA. Wikimedia Commons limite fortement les téléchargements (erreur 429, attendre 10 min) : une photo à la fois, avec des pauses. Unsplash bloque les scripts.
-- Carnet photo pendant le voyage : `python outils/ajouter_photos.py 2026-12-12 IMG_1.jpg IMG_2.jpg` réduit les photos, crée les miniatures et retire la position GPS. Puis ajouter dans `journal` (data.js) l'entrée affichée par le script, avec un petit texte du jour.
+- Le carnet photo a été retiré de l'app (décembre 2026), ainsi que la ligne des prénoms sur l'accueil : ne pas les remettre sans qu'on le demande.

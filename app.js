@@ -48,6 +48,15 @@
   const fin = T.fin || etapes[etapes.length - 1]?.au;
   const paysDe = () => "thailande";
   const RANGE = { thailande: { du: debut, au: fin } };
+  // Décompte jusqu'au décollage (heures et minutes), mis à jour toutes les 30 s
+  const decollage = T.decollage ? new Date(T.decollage) : null;
+  const resteAvantDecollage = () => {
+    if (!decollage) return "";
+    const min = Math.ceil((decollage - Date.now()) / 60000);
+    if (min <= 0) return "";
+    const j = Math.floor(min / 1440), h = Math.floor((min % 1440) / 60), m = min % 60;
+    return `${j ? `${j} j ` : ""}${h} h ${String(m).padStart(2, "0")} min`;
+  };
   // Étape (ville) d'une date : celle qui couvre la date, sinon celle qu'on quitte ce jour-là
   const etapeDe = (date) =>
     etapes.find((e) => date >= e.du && date < e.au) ||
@@ -330,7 +339,9 @@
     const mesEtapes = etapes.filter((e) => e.pays === pays);
 
     let countdown;
-    if (t < debut) {
+    if (resteAvantDecollage()) {
+      countdown = `<b data-countdown>${resteAvantDecollage()}</b><span>avant le décollage</span>`;
+    } else if (!decollage && t < debut) {
       const n = dayDiff(t, debut);
       countdown = `<b>J-${n}</b><span>avant le départ</span>`;
     } else if (t >= R.du && t <= R.au) {
@@ -346,20 +357,6 @@
 
     const v = openCount(T.aVerifier), f = openCount(T.aFaire);
 
-    // Dernières nouvelles du carnet photo (pays affiché)
-    const mesNouvelles = journal.filter((j) => paysDe(j.date) === pays);
-    const derniere = mesNouvelles[mesNouvelles.length - 1];
-    const nouvelles = derniere ? `
-        <section>
-          <div class="section-head"><h2>📸 Dernières nouvelles</h2><a class="muted small" href="#/journal">Tout le carnet →</a></div>
-          ${carnet(derniere, { max: 6 })}
-        </section>`
-      : !journal.length ? `
-        <a class="journal-teaser" href="#/journal">
-          <span aria-hidden="true">📸</span>
-          <span><b>Le carnet photo</b><br><span class="muted small">Pendant le voyage, nos photos de chaque jour apparaîtront ici.</span></span>
-        </a>` : "";
-
     return `
       <section class="hero" style="--photo:url('${esc(P.photo)}')">
         <div class="hero-content">
@@ -367,7 +364,6 @@
           <h1>${esc(P.nom)}</h1>
           <p class="hero-dates">${fmtDate(R.du, { day: "numeric", month: "long" })} → ${fmtDate(R.au, { day: "numeric", month: "long" })} · ${nbJours} jours</p>
           <div class="hero-count">${countdown}</div>
-          ${T.voyageurs?.length ? `<p class="hero-who">${esc(listeFR(T.voyageurs))}</p>` : ""}
         </div>
       </section>
 
@@ -378,8 +374,6 @@
           ${f ? `<span class="pill">⬜ ${f} à faire</span>` : ""}
           <span class="pending-go">Voir →</span>
         </a>` : ""}
-
-        ${nouvelles}
 
         ${focus ? `
         <section>
@@ -719,7 +713,7 @@
   });
 
   // ---------- Routeur ----------
-  const ROUTES = { accueil: pageAccueil, programme: pageProgramme, reservations: pageReservations, afaire: pageAFaire, infos: pageInfos, journal: pageJournal, carte: pageCarte };
+  const ROUTES = { accueil: pageAccueil, programme: pageProgramme, reservations: pageReservations, afaire: pageAFaire, infos: pageInfos, carte: pageCarte };
 
   function render({ keepScroll = false } = {}) {
     const [route, param, param2] = location.hash.replace(/^#\/?/, "").split("/");
@@ -791,6 +785,8 @@
   function tick() {
     document.getElementById("clock").textContent = `🕐 ${timeIn(PAYS[pays].tz)}`;
     document.querySelectorAll("[data-tz]").forEach((el) => (el.textContent = timeIn(el.dataset.tz)));
+    const cd = document.querySelector("[data-countdown]");
+    if (cd) { const r = resteAvantDecollage(); if (r) cd.textContent = r; else render(); }
   }
   setInterval(tick, 30000);
 

@@ -139,6 +139,8 @@ section > .section-head { margin-top: 0; }
 }
 .hero-count b { font-size: 1.9rem; line-height: 1; }
 .hero-count span { opacity: .9; }
+.hero-count { flex-wrap: wrap; row-gap: 4px; }
+.hero-count b[data-countdown] { white-space: nowrap; font-size: 1.7rem; font-variant-numeric: tabular-nums; }
 .hero-who { margin: 14px 0 0; font-weight: 700; color: var(--accent-2); font-size: .95rem; }
 
 /* ===== Cartes ===== */

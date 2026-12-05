@@ -13,9 +13,10 @@ const TRIP = {
   // Bandeau affiché en haut des pages tant que le programme n'est pas complet (mettre "" pour le retirer)
   bandeau: "Programme en cours de préparation : les transferts et les excursions ne sont pas encore réservés (voir l'onglet À faire).",
 
-  voyageurs: ["Caroline", "Mathilde", "les parents"],
   debut: "2026-12-10",
   fin: "2026-12-20",
+  // Décollage du vol AF156, pour le décompte de l'accueil (heure de Paris, d'où le +01:00)
+  decollage: "2026-12-10T15:50:00+01:00",
 
   // Taux de change approximatif pour le convertisseur (1 € = ...)
   taux: { THB: 38 },
@@ -159,14 +160,6 @@ const TRIP = {
       ],
     },
   ],
-
-  // =====================================================================
-  // CARNET PHOTO : nos nouvelles du jour, affichées dans le programme et sur l'accueil.
-  //   { date: "AAAA-MM-JJ", texte: "Petit mot du jour", photos: [{ src: "photos/AAAA-MM-JJ/01.jpg", legende: "..." }] }
-  //   Photos préparées avec : python outils/ajouter_photos.py AAAA-MM-JJ fichiers...
-  //   (redimensionnées, GPS retiré). Le site est public : tout le monde avec le lien les voit.
-  // =====================================================================
-  journal: [],
 
   // =====================================================================
   // À FAIRE (onglet "À faire")
