@@ -6,6 +6,15 @@ App web pour téléphone (PWA), en français, pour un voyage en famille en Thaï
 - Les voyageurs lisent l'app. Seules les personnes qui ont accès au dépôt la modifient, en demandant les changements à Claude.
 - Réponds en français.
 
+## Message pour le Claude de Mathilde (6 décembre)
+
+Vincent modifie aussi l'app, avec son propre Claude. Le 6 décembre, il a ajouté par-dessus ton travail du 5 (météo, bingo, illustration du départ…) les détails de l'e-mail du Magical Mountain View Resort : porte 2 et WhatsApp du chauffeur le 11, entrée du parc à 340 THB le 12, `VERSION` passée à `v22`. Rien de ton travail n'a été retiré.
+
+Pour ne pas vous écraser mutuellement :
+- **Au début de chaque nouvelle demande, faire `git pull`**, même si la session est déjà ouverte : une session ouverte la veille garde la copie de la veille.
+- Publier sur `main` (c'est la branche que sert GitHub Pages), jamais avec `--force`. Si le push est refusé, `git pull --rebase`, vérifier que le résultat garde les deux versions, puis relancer le push.
+- `VERSION` dans `sw.js` : partir de la valeur actuelle après le pull et ajouter 1.
+
 ## Fichiers
 
 - `data.js` : **tout le contenu** (étapes, programme jour par jour, réservations, À faire, infos pratiques, heure de décollage pour le décompte de l'accueil). C'est presque toujours le seul fichier à modifier.
@@ -19,7 +28,7 @@ Deux personnes modifient l'app (Vincent et Mathilde), chacune avec son Claude.
 
 0. **Avant toute modification : `git pull`**, pour partir de la dernière version publiée. Si `git push` est refusé, faire `git pull --rebase` puis relancer le push : ne jamais écraser le travail de l'autre (pas de `--force`).
 1. Modifier `data.js` (ou un autre fichier).
-2. **Augmenter `VERSION` dans `sw.js`** (`"v4"` → `"v5"`…) : sinon les téléphones gardent l'ancienne version en cache.
+2. **Augmenter `VERSION` dans `sw.js`** (valeur actuelle + 1, par exemple `"v22"` → `"v23"`) : sinon les téléphones gardent l'ancienne version en cache.
 3. Vérifier en local : `python -m http.server 8791`, puis http://localhost:8791 en taille téléphone.
 4. `git commit` puis `git push` : le site est à jour 1 à 2 minutes plus tard.
 
