@@ -56,7 +56,7 @@ const TRIP = {
       titre: "Arrivée à Phuket · route vers la jungle",
       activites: [
         { heure: "09:25", titre: "Arrivée à Phuket (HKT), terminal international", type: "vol", note: "Immigration et bagages. Retirer des bahts au distributeur de l'aéroport et acheter une carte SIM si besoin", lieu: "Phuket International Airport", gps: [8.1101, 98.3058] },
-        { heure: "10:30", titre: "Transfert en minivan jusqu'à Khao Sok", type: "transport", note: "✅ Réservé. Prise en charge à l'aéroport de Phuket après le vol, jusqu'au Magical Mountain View Resort : environ 2 h 30 à 3 h de route. Pause déjeuner en chemin" },
+        { heure: "10:30", titre: "Transfert en minivan jusqu'à Khao Sok", type: "transport", note: "✅ Réservé et payé. Après les bagages, sortir par la porte 2 (Exit door 2, dehors) : le chauffeur attend avec une pancarte au nom de Caroline. Si on ne le trouve pas, appeler ou écrire sur WhatsApp au +66 95 424 5381. Environ 2 h 30 à 3 h de route jusqu'au Magical Mountain View Resort, pause déjeuner en chemin" },
         { heure: "14:00", titre: "Installation au Magical Mountain View Resort", type: "hotel", note: "Arrivée à partir de 14:00 (jusqu'à 21:00). Deux piscines, vue sur les montagnes", lieu: "Magical Mountain View Resort, 292/1 Moo 7 Khlong Sok, Phanom, Surat Thani", gps: [8.9019, 98.6249] },
         { titre: "Repos, piscine et premières vues sur les pitons calcaires", type: "nature", note: "Journée tranquille après la nuit dans l'avion" },
         { titre: "Dîner au resort ou dans le coin", type: "repas" },
@@ -67,7 +67,7 @@ const TRIP = {
       ville: "Khao Sok",
       titre: "Le lac Cheow Lan",
       activites: [
-        { heure: "08:45", titre: "Excursion au lac Cheow Lan (bateau partagé)", type: "bateau", note: "✅ Réservé. Prise en charge à l'hôtel entre 08:45 et 09:15. Arrêt photo au-dessus du lac, puis bateau longtail jusqu'aux pitons de Khao Sam Kler, le site le plus connu du lac. Déjeuner au restaurant flottant, baignade ou kayak sur le lac. Visite de la grotte Diamond Cave (stalactites et stalagmites). Retour à l'hôtel entre 17:00 et 17:30. 2 000 THB par personne ; l'entrée du parc national n'est pas comprise : prévoir du liquide", lieu: "Ratchaprapha Dam, Cheow Lan Lake", gps: [8.9721, 98.8058] },
+        { heure: "08:45", titre: "Excursion au lac Cheow Lan (bateau partagé)", type: "bateau", note: "✅ Réservé. Prise en charge à l'hôtel entre 08:45 et 09:15. Arrêt photo au-dessus du lac, puis bateau longtail jusqu'aux pitons de Khao Sam Kler, le site le plus connu du lac. Déjeuner au restaurant flottant, baignade ou kayak sur le lac. Visite de la grotte Diamond Cave (stalactites et stalagmites). Retour à l'hôtel entre 17:00 et 17:30. 2 000 THB par personne, déjà payé. L'entrée du parc national n'est pas comprise : prévoir 340 THB par personne en liquide (1 360 THB pour 4)", lieu: "Ratchaprapha Dam, Cheow Lan Lake", gps: [8.9721, 98.8058] },
         { titre: "À emporter pour le lac", type: "bagages", note: "Maillot de bain, serviette, crème solaire, anti-moustique, chapeau, sandales qui vont dans l'eau, pochette étanche pour les téléphones" },
         { titre: "Dîner", type: "repas" },
       ],
@@ -277,10 +277,10 @@ const TRIP = {
       },
     ],
     transports: [
-      { titre: "Minivan aéroport de Phuket → Magical Mountain View Resort", date: "2026-12-11", statut: "Réservé", detail: "Prise en charge à l'aéroport de Phuket après le vol AF156 (atterrissage 09:25), environ 2 h 30 à 3 h de route jusqu'à Khao Sok." },
+      { titre: "Minivan aéroport de Phuket → Magical Mountain View Resort", date: "2026-12-11", heure: "09:25", statut: "Payé", detail: "Prise en charge à l'aéroport de Phuket après le vol AF156 (atterrissage 09:25), environ 2 h 30 à 3 h de route jusqu'à Khao Sok.", note: "Après les bagages, sortir par la porte 2 (Exit door 2, dehors) : le chauffeur attend avec une pancarte au nom de Caroline. Sinon, appeler ou écrire sur WhatsApp à Jum, du resort.", tel: "+66954245381", whatsapp: "+66954245381" },
     ],
     activites: [
-      { titre: "Excursion au lac Cheow Lan (bateau partagé)", date: "2026-12-12", heure: "08:45", statut: "Réservé", detail: "« 1 Day Tour Cheow Larn Lake – shared boat tour ». Prise en charge à l'hôtel entre 08:45 et 09:15, retour entre 17:00 et 17:30. 2 000 THB par personne ; entrée du parc national non comprise (prévoir du liquide).", lieu: "Ratchaprapha Dam, Cheow Lan Lake" },
+      { titre: "Excursion au lac Cheow Lan (bateau partagé)", date: "2026-12-12", heure: "08:45", statut: "Payé", detail: "« 1 Day Tour Cheow Larn Lake – shared boat tour », pour 4. Prise en charge à l'hôtel entre 08:45 et 09:15, retour entre 17:00 et 17:30. 2 000 THB par personne, déjà payé.", alerte: "Entrée du parc national à payer sur place en liquide : 340 THB par personne (1 360 THB pour 4).", lieu: "Ratchaprapha Dam, Cheow Lan Lake", tel: "+66954245381", whatsapp: "+66954245381" },
     ],
   },
 

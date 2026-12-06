@@ -699,7 +699,7 @@
         <div class="card-head"><b>${esc(x.titre)}</b>${statut(x.statut)}</div>
         ${x.date ? `<div>${fmtDate(x.date)}${x.heure ? ` · <b>${esc(x.heure)}</b>` : ""}</div>` : ""}
         ${x.detail ? `<div class="muted small">${esc(x.detail)}</div>` : ""}
-        ${x.lieu ? `<div class="chips">${mapLink(x.lieu, "Carte")}</div>` : ""}
+        ${x.lieu || x.tel || x.whatsapp ? `<div class="chips">${x.lieu ? mapLink(x.lieu, "Carte") : ""}${telLink(x.tel)}${waLink(x.whatsapp)}</div>` : ""}
         ${extras(x)}
       </div>`;
 
