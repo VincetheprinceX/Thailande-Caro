@@ -15,6 +15,9 @@ App web pour téléphone (PWA), en français, pour un voyage en famille en Thaï
 
 ## Publier une modification
 
+Deux personnes modifient l'app (Vincent et Mathilde), chacune avec son Claude.
+
+0. **Avant toute modification : `git pull`**, pour partir de la dernière version publiée. Si `git push` est refusé, faire `git pull --rebase` puis relancer le push : ne jamais écraser le travail de l'autre (pas de `--force`).
 1. Modifier `data.js` (ou un autre fichier).
 2. **Augmenter `VERSION` dans `sw.js`** (`"v4"` → `"v5"`…) : sinon les téléphones gardent l'ancienne version en cache.
 3. Vérifier en local : `python -m http.server 8791`, puis http://localhost:8791 en taille téléphone.
