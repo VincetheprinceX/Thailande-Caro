@@ -27,6 +27,9 @@ const TRIP = {
   // Taux de change approximatif pour le convertisseur (1 € = ...)
   taux: { THB: 38 },
 
+  // Point n° 1 sur la carte du parcours (les étapes sont ensuite numérotées 2, 3…)
+  departCarte: { ville: "Aéroport de Phuket", gps: [8.1101, 98.3058], date: "2026-12-11", note: "Point de départ : arrivée le 11 déc. à 09:25 (AF156) · retour le 20 déc. à 11:55 (AF157)" },
+
   // Grandes étapes (une par hébergement). "au" = jour du départ.
   etapes: [
     // photo : image dans le dossier img/ (licences libres, crédits dans l'onglet Infos et le README)

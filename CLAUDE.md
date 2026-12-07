@@ -42,6 +42,7 @@ Deux personnes modifient l'app (Vincent et Mathilde), chacune avec son Claude.
 - Météo : lue en direct sur l'API gratuite Open-Meteo (sans clé) pour les coordonnées `gps` de chaque étape, au plus toutes les 3 h, gardée sur le téléphone pour le hors-ligne. Affichée tout en bas de l'accueil (« Météo des étapes ») et en haut de chaque jour du programme. Rien à mettre à jour à la main.
 - Check-list « Formalités » à cocher : liste `valise` (data.js : TDAC et enregistrements des vols), cochée sur le téléphone de chacun (onglet À faire).
 - Bingo des saveurs (onglet À faire, sous les Formalités) : spécialités thaïes uniquement, liste `bingo` de 16 plats/boissons (data.js), grille 4 × 4 cochée sur le téléphone de chacun ; lignes, colonnes et diagonales font « Bingo ».
+- Carte du parcours : `departCarte` (data.js) = aéroport de Phuket en n° 1, les étapes sont numérotées ensuite (Khao Sok 2 … Nai Yang 5).
 - Coucher du soleil : calculé dans l'app à partir des coordonnées `gps` des étapes (en haut de chaque jour et sur les cartes des étapes) : ne pas écrire d'heure à la main dans les notes.
 - Ne pas multiplier les ⚠️ : seulement pour un vrai risque (rater un vol ou un bateau, mauvais aéroport, enregistrement qui ferme). Une petite marge sur un horaire n'en mérite pas.
 - Quand une réservation arrive (capture d'écran, e-mail), mettre à jour à la fois le programme du jour (`jours`), la réservation (`reservations`) et retirer la tâche correspondante de `aFaire`.

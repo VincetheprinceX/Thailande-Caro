@@ -403,11 +403,14 @@
     } else fondClassique();
 
     const mesEtapes = etapes.filter((e) => e.pays === pays && e.gps);
+    // Point de départ (aéroport) en n° 1, puis les étapes
+    const depart = T.departCarte?.gps ? { ...T.departCarte, depart: true } : null;
+    const pointsCarte = depart ? [depart, ...mesEtapes] : mesEtapes;
     const etapeProche = (gps) => mesEtapes.reduce((b, e) => (!b || dist2(e.gps, gps) < dist2(b.gps, gps) ? e : b), null);
     // Lieux du pays affiché, sans ceux qui sont déjà l'hébergement d'une étape ; regroupés par endroit
     const groupes = [];
     lieuxCarte
-      .filter((a) => paysDe(a.date) === pays && !mesEtapes.some((e) => memeLieu(e.gps, a.gps)))
+      .filter((a) => paysDe(a.date) === pays && !pointsCarte.some((e) => memeLieu(e.gps, a.gps)))
       .forEach((a) => {
         const g = groupes.find((x) => memeLieu(x.gps, a.gps));
         g ? g.items.push(a) : groupes.push({ gps: a.gps, items: [a] });
@@ -435,14 +438,14 @@
     // Parcours entre les étapes
     const accent = getComputedStyle(root).getPropertyValue("--accent").trim() || "#c8323c";
     if (mesEtapes.length > 1) {
-      L.polyline(mesEtapes.map((e) => e.gps), { color: accent, weight: 3, opacity: 0.8, dashArray: "6 8" }).addTo(map);
+      L.polyline(pointsCarte.map((e) => e.gps), { color: accent, weight: 3, opacity: 0.8, dashArray: "6 8" }).addTo(map);
     }
     // Lieux autour d'une étape (rayon d'environ 25 km : on laisse de côté aéroports et ports lointains)
     const lieuxDe = (e) => groupes.filter((g) => etapeProche(g.gps) === e && dist2(g.gps, e.gps) < 0.25 ** 2).map((g) => g.gps);
     // Marqueur d'étape(s). Vu de loin, les étapes très proches (les 2 séjours à Tokyo) n'en font qu'un.
     const marqueurEtapes = (liste) => {
-      const nums = liste.map((e) => mesEtapes.indexOf(e) + 1);
-      const ici = liste.some((e) => t >= e.du && t < e.au);
+      const nums = liste.map((e) => pointsCarte.indexOf(e) + 1);
+      const ici = liste.some((e) => e.du && t >= e.du && t < e.au);
       const large = nums.length > 1;
       const icon = L.divIcon({
         className: "", iconSize: [large ? 46 : 34, 34], iconAnchor: [large ? 23 : 17, 17], popupAnchor: [0, -16],
@@ -450,6 +453,10 @@
       });
       // Popup ouvert sur la carte (pas sur le marqueur, qui peut être remplacé pendant le zoom)
       const html = `<div class="pop">${liste.map((e, k) => {
+          if (e.depart) return `
+            <b>${nums[k]}. ✈️ ${esc(e.ville)}</b>
+            <span class="pop-when">${esc(e.note || "")}</span>
+            <span class="pop-links"><a href="#/programme/${e.date}">Le programme</a></span>`;
           const h = hebergementDe(e);
           return `
             <b>${nums[k]}. ${esc(e.ville)}</b>
@@ -468,12 +475,12 @@
     };
     const PROCHE = 0.04 ** 2; // environ 4 km
     const amas = [];
-    mesEtapes.forEach((e) => {
+    pointsCarte.forEach((e) => {
       const a = amas.find((x) => dist2(x[0].gps, e.gps) < PROCHE);
       a ? a.push(e) : amas.push([e]);
     });
     const etapesLoin = L.layerGroup(amas.map(marqueurEtapes));
-    const etapesPres = L.layerGroup(mesEtapes.map((e) => marqueurEtapes([e])));
+    const etapesPres = L.layerGroup(pointsCarte.map((e) => marqueurEtapes([e])));
 
     // Les lieux n'apparaissent qu'en zoomant (sinon ils se superposent)
     const SEUIL = 10.5;
