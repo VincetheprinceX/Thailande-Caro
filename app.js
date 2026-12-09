@@ -200,6 +200,40 @@
       </section>`;
   };
 
+  // ---------- Liste de valise : ce qui est coché disparaît (sur ce téléphone) ----------
+  const SAC_KEY = "carnet-thailande-bagages";
+  const sacCoche = () => { try { return JSON.parse(localStorage.getItem(SAC_KEY)) || {}; } catch { return {}; } };
+  const sacSave = (v) => { try { localStorage.setItem(SAC_KEY, JSON.stringify(v)); } catch { /* stockage indisponible */ } };
+  const sacLi = (i, fait) => `
+    <li class="${fait ? "done" : ""}" data-sac="${esc(i)}" role="checkbox" aria-checked="${fait}" tabindex="0">
+      <span class="todo-mark">${fait ? "✓" : ""}</span><span class="txt">${esc(i)}</span>
+    </li>`;
+  const sacHTML = () => {
+    const groupes = T.bagages || [];
+    if (!groupes.length) return "";
+    const c = sacCoche(), tous = groupes.flatMap((g) => g.items), faits = tous.filter((i) => c[i]);
+    const restants = groupes.map((g) => ({ ...g, items: g.items.filter((i) => !c[i]) })).filter((g) => g.items.length);
+    return `
+      <section id="bagages">
+        <div class="section-head"><h2>🧳 Valise</h2><span class="muted">${faits.length} / ${tous.length}</span></div>
+        <p class="muted small group-sub">Coche ce qui est dans la valise : ça disparaît de la liste. Chacun coche sur son téléphone.</p>
+        <div class="progress"><span style="width:${Math.round((faits.length / tous.length) * 100)}%"></span></div>
+        ${restants.length
+          ? restants.map((g) => `
+            <h3 class="valise-groupe">${esc(g.groupe)}</h3>
+            <ul class="todo">${g.items.map((i) => sacLi(i, false)).join("")}</ul>`).join("")
+          : `<div class="sac-fini">🎉 Valise bouclée !</div>`}
+        ${faits.length ? `
+          <details class="sac-faits"${sacOuvert ? " open" : ""}>
+            <summary>Déjà dans la valise (${faits.length})</summary>
+            <p class="muted small">Touche un objet pour le remettre dans la liste.</p>
+            <ul class="todo">${faits.map((i) => sacLi(i, true)).join("")}</ul>
+            <button type="button" class="chip" data-sac-reset>Tout remettre dans la liste</button>
+          </details>` : ""}
+      </section>`;
+  };
+  let sacOuvert = false;
+
   // ---------- Bingo des saveurs (sur ce téléphone) ----------
   const BINGO_KEY = "carnet-thailande-bingo";
   const bingoCoche = () => { try { return JSON.parse(localStorage.getItem(BINGO_KEY)) || {}; } catch { return {}; } };
@@ -762,6 +796,7 @@
           <p class="credits">Chaque point disparaît de la liste une fois réglé.</p>`
         : `<div class="all-done">🎉<h2>Tout est prêt pour la Thaïlande !</h2><p class="muted">Plus rien à vérifier ni à faire.</p></div>`}
         ${valiseHTML()}
+        ${sacHTML()}
         ${bingoHTML()}
       </div>`;
   }
@@ -999,6 +1034,28 @@
       const tous = (T.valise || []).flatMap((g) => g.items), faits = tous.filter((i) => c[i]).length;
       document.querySelector("[data-valise-compte]").textContent = `${faits} / ${tous.length}`;
       document.querySelector("[data-valise-barre]").style.width = `${Math.round((faits / tous.length) * 100)}%`;
+      return;
+    }
+    const sac = e.target.closest("[data-sac]");
+    if (sac) {
+      if (sac.classList.contains("partant")) return;
+      const c = sacCoche(), k = sac.dataset.sac;
+      sacOuvert = !!document.querySelector(".sac-faits[open]");
+      if (c[k]) {
+        delete c[k];
+        sacSave(c);
+        render({ keepScroll: true });
+      } else {
+        c[k] = true;
+        sacSave(c);
+        sac.classList.add("done", "partant");
+        sac.querySelector(".todo-mark").textContent = "✓";
+        setTimeout(() => render({ keepScroll: true }), 450);
+      }
+      return;
+    }
+    if (e.target.closest("[data-sac-reset]")) {
+      if (confirm("Remettre tous les objets dans la liste ?")) { sacSave({}); sacOuvert = false; render({ keepScroll: true }); }
       return;
     }
     if (e.target.closest("[data-valise-reset]")) {

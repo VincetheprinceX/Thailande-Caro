@@ -221,6 +221,65 @@ const TRIP = {
     { items: ["Carte d'arrivée TDAC remplie (formalité d'entrée en Thaïlande)", "Enregistrement en ligne du vol aller AF156 fait", "Enregistrement en ligne du vol retour AF157 fait"] },
   ],
 
+  // Liste de valise (onglet "À faire") : chacun coche sur son téléphone, ce qui est coché disparaît de la liste
+  bagages: [
+    { groupe: "📄 Papiers et argent", items: [
+      "Passeport (valable au moins 6 mois après le retour)",
+      "QR code de la carte TDAC sur le téléphone",
+      "Cartes d'embarquement Air France sur le téléphone",
+      "Carte bancaire, et une deuxième carte de secours",
+      "Quelques euros en liquide",
+      "Attestation d'assurance voyage",
+      "Permis de conduire et permis international (si scooter)",
+    ] },
+    { groupe: "🔌 Électronique", items: [
+      "Téléphone et son chargeur",
+      "Adaptateur de prise (voir Infos)",
+      "Batterie externe (en cabine, jamais en soute)",
+      "Écouteurs",
+      "Pochette étanche pour le téléphone",
+    ] },
+    { groupe: "👕 Vêtements", items: [
+      "Maillots de bain (au moins 2)",
+      "T-shirts et hauts légers",
+      "Shorts et jupes",
+      "Tenue qui couvre épaules et genoux (temples, Koh Yao Yai)",
+      "Pantalon léger pour les soirées et les moustiques",
+      "Pull ou sweat (avion et minivans climatisés)",
+      "K-way ou veste de pluie légère",
+      "Sous-vêtements et chaussettes",
+      "Pyjama",
+    ] },
+    { groupe: "👟 Chaussures", items: [
+      "Sandales qui vont dans l'eau",
+      "Tongs",
+      "Baskets légères (marche dans la jungle à Khao Sok)",
+    ] },
+    { groupe: "☀️ Plage et soleil", items: [
+      "Crème solaire indice 50 (si possible sans danger pour les coraux)",
+      "Après-soleil",
+      "Lunettes de soleil",
+      "Chapeau ou casquette",
+      "Serviette de plage ou paréo",
+      "Sac étanche pour les bateaux",
+      "Masque et tuba",
+    ] },
+    { groupe: "💊 Santé et toilette", items: [
+      "Anti-moustique zone tropicale",
+      "Médicaments habituels et ordonnances",
+      "Trousse à pharmacie : paracétamol, anti-diarrhéique, pansements, désinfectant",
+      "Médicament contre le mal de mer (bateaux)",
+      "Gel hydroalcoolique et mouchoirs",
+      "Trousse de toilette (liquides de moins de 100 ml en cabine)",
+    ] },
+    { groupe: "✈️ Pour l'avion", items: [
+      "Petit sac à dos (avion, puis excursions)",
+      "Gourde vide (à remplir après la sécurité)",
+      "Coussin de voyage, masque et bouchons d'oreilles",
+      "Une tenue de rechange dans le bagage cabine",
+    ] },
+  ],
+
   // Réservations, affichées dans l'onglet "Réservations"
   // ref : seule la fin est affichée (le site est public). Les références complètes sont dans les e-mails.
   reservations: {

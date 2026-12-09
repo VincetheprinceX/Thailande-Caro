@@ -521,8 +521,15 @@ body.lb-open { overflow: hidden; }
 /* ===== Valise ===== */
 #valise { margin-top: 26px; }
 .valise-groupe { font-size: .95rem; margin: 16px 0 8px; color: var(--accent); }
-.todo li[data-valise] { cursor: pointer; align-items: center; padding: 10px 12px; -webkit-user-select: none; user-select: none; }
-.todo li[data-valise] .todo-mark { width: 24px; height: 24px; }
+.todo li[data-valise], .todo li[data-sac] { cursor: pointer; align-items: center; padding: 10px 12px; -webkit-user-select: none; user-select: none; }
+.todo li[data-valise] .todo-mark, .todo li[data-sac] .todo-mark { width: 24px; height: 24px; }
+#bagages { margin-top: 26px; }
+.todo li.partant { opacity: 0; transform: translateX(28px); transition: opacity .4s ease .1s, transform .4s ease .1s; }
+.sac-fini { text-align: center; font-size: 1.15rem; font-weight: 700; padding: 14px 0 6px; }
+.sac-faits { margin-top: 14px; }
+.sac-faits summary { cursor: pointer; color: var(--muted); font-size: .92rem; padding: 6px 0; }
+.sac-faits > p { margin: 4px 0 8px; }
+.sac-faits .chip { margin-top: 4px; }
 
 /* ===== Bingo des saveurs ===== */
 #bingo { margin-top: 26px; }
