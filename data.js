@@ -71,7 +71,9 @@ const TRIP = {
       ville: "Khao Sok",
       titre: "Le lac Cheow Lan",
       activites: [
-        { heure: "08:45", titre: "Excursion au lac Cheow Lan (bateau partagé)", type: "bateau", note: "✅ Réservé. Prise en charge à l'hôtel entre 08:45 et 09:15. Arrêt photo au-dessus du lac, puis bateau longtail jusqu'aux pitons de Khao Sam Kler, le site le plus connu du lac. Déjeuner au restaurant flottant, baignade ou kayak sur le lac. Visite de la grotte Diamond Cave (stalactites et stalagmites). Retour à l'hôtel entre 17:00 et 17:30. 2 000 THB par personne, déjà payé. L'entrée du parc national n'est pas comprise : prévoir 340 THB par personne en liquide (1 360 THB pour 4)", lieu: "Ratchaprapha Dam, Cheow Lan Lake", gps: [8.9721, 98.8058] },
+        { heure: "07:00", titre: "Piscine", type: "hotel", note: "Baignade au resort avant l'excursion" },
+        { heure: "07:45", titre: "Petit-déjeuner", type: "repas", note: "Au resort" },
+        { heure: "08:45", titre: "Excursion au lac Cheow Lan, de 08:45 à 17:30", type: "bateau", note: "✅ Réservé. Bateau partagé. Prise en charge à l'hôtel entre 08:45 et 09:15. Arrêt photo au-dessus du lac, puis bateau longtail jusqu'aux pitons de Khao Sam Kler, le site le plus connu du lac. Déjeuner au restaurant flottant, baignade ou kayak sur le lac. Visite de la grotte Diamond Cave (stalactites et stalagmites). Retour à l'hôtel entre 17:00 et 17:30. 2 000 THB par personne, déjà payé. L'entrée du parc national n'est pas comprise : prévoir 340 THB par personne en liquide (1 360 THB pour 4)", lieu: "Ratchaprapha Dam, Cheow Lan Lake", gps: [8.9721, 98.8058] },
         { titre: "À emporter pour le lac", type: "bagages", note: "Maillot de bain, serviette, crème solaire, anti-moustique, chapeau, sandales qui vont dans l'eau, pochette étanche pour les téléphones" },
         { titre: "Dîner", type: "repas" },
       ],
