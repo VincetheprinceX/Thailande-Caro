@@ -62,7 +62,8 @@ const TRIP = {
         { heure: "10:30", titre: "Transfert en minivan jusqu'à Khao Sok", type: "transport", note: "✅ Réservé et payé. Après les bagages, sortir par la porte 2 (Exit door 2, dehors) : le chauffeur attend avec une pancarte au nom de Caroline. Si on ne le trouve pas, appeler ou écrire sur WhatsApp au +66 95 424 5381. Environ 2 h 30 à 3 h de route jusqu'au Magical Mountain View Resort, pause déjeuner en chemin" },
         { heure: "14:00", titre: "Installation au Magical Mountain View Resort", type: "hotel", note: "Arrivée à partir de 14:00 (jusqu'à 21:00). Deux piscines, vue sur les montagnes", lieu: "Magical Mountain View Resort, 292/1 Moo 7 Khlong Sok, Phanom, Surat Thani", gps: [8.9019, 98.6249] },
         { titre: "Repos, piscine et premières vues sur les pitons calcaires", type: "nature", note: "Journée tranquille après la nuit dans l'avion" },
-        { titre: "Dîner au resort ou dans le coin", type: "repas" },
+        { heure: "17:00", titre: "Visite du centre de Khao Sok", type: "visite", note: "Balade dans le petit village à l'entrée du parc national : restaurants, cafés et boutiques" },
+        { titre: "Dîner à l'hôtel", type: "repas", note: "Au Magical Mountain View Resort" },
       ],
     },
     {
