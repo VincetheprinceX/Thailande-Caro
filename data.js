@@ -85,8 +85,8 @@ const TRIP = {
         { heure: "07:00", titre: "Piscine", type: "hotel", note: "Dernière baignade au resort" },
         { heure: "08:30", titre: "Petit-déjeuner", type: "repas", note: "Au resort, puis valises" },
         { heure: "10:00", titre: "Check-out et départ du Magical Mountain View Resort", type: "hotel" },
-        { heure: "10:00", titre: "Route vers l'embarcadère", type: "transport", note: "Environ 2 h de voiture. Il n'y a pas de route jusqu'à Railay : la fin du trajet se fait en bateau" },
-        { heure: "12:00", titre: "Bateau jusqu'à Railay", type: "bateau", note: "Environ 40 min, arrivée vers 12:40. Garder à portée de main ce qui craint l'eau : selon la plage, on descend parfois du bateau les pieds dans l'eau avec les valises" },
+        { heure: "10:00", titre: "Route vers Ao Nang", type: "transport", note: "✅ Réservé, avec le bateau. Environ 2 h de voiture jusqu'à l'embarcadère d'Ao Nang. Il n'y a pas de route jusqu'à Railay : la fin du trajet se fait en bateau" },
+        { heure: "12:00", titre: "Bateau Ao Nang → Railay", type: "bateau", note: "✅ Réservé. Environ 40 min, arrivée vers 12:40. Les bateaux d'Ao Nang arrivent en général sur la plage de Railay West : on descend souvent les pieds dans l'eau avec les valises. Garder téléphones et papiers dans la pochette étanche" },
         { heure: "12:45", titre: "Arrivée à Railay et déjeuner", type: "repas", note: "Les chambres sont prêtes à partir de 14:00 : déposer les valises à la réception du Railay Phutawan Resort et déjeuner en attendant" },
         { heure: "14:00", titre: "Installation au Railay Phutawan Resort", type: "hotel", note: "L'hôtel est sur la colline entre les deux plages : environ 10 min à pied de Railay West et 5 à 7 min de Railay East", lieu: "Railay Phutawan Resort, 516 Moo 2, Railay Beach, Ao Nang, Krabi", gps: [8.0149, 98.8416] },
         { heure: "18:00", titre: "Coucher de soleil sur la plage de Railay West", type: "plage", note: "Le soleil se couche vers 18:10, derrière les îles", lieu: "Railay West Beach", gps: [8.0118, 98.8372] },
@@ -183,7 +183,6 @@ const TRIP = {
 
   // Points à vérifier / questions en suspens
   aVerifier: [
-    { icone: "🛶", date: "2026-12-13", titre: "Comment arriver à Railay avec les valises", detail: "Pas de route jusqu'à Railay. Soit le minivan nous dépose à Ao Nang et le longtail nous débarque dans l'eau sur la plage de Railay West, soit il nous dépose à Ao Nam Mao et le bateau arrive au ponton de Railay East, plus près de l'hôtel. Demander au Railay Phutawan ce qu'ils conseillent, et s'ils peuvent organiser tout le trajet." },
     { icone: "🚤", date: "2026-12-16", titre: "Trajet Railay → Koh Yao Yai", detail: "Demander à Koh Yao Yai Village s'ils organisent le transfert depuis Railay (bateau + taxi sur l'île), sinon prendre un speedboat partagé Railay East → Klong Hia. Arrivée à l'hôtel avant 18:00." },
   ],
 
@@ -194,7 +193,6 @@ const TRIP = {
     { icone: "📱", date: "2026-12-08", titre: "Prendre un forfait téléphone pour la Thaïlande", detail: "La Thaïlande est hors de l'Union européenne : sans option, l'internet mobile coûte très cher. Au choix : option internationale chez son opérateur, eSIM à installer avant le départ, ou carte SIM thaïe à l'aéroport de Phuket (passeport demandé). Vérifier avant que le téléphone accepte les eSIM ou une autre carte SIM." },
     { icone: "✈️", date: "2026-12-09", titre: "Enregistrement en ligne du vol aller AF156", detail: "Vol AF156 du 10 déc. : ouvert 30 h avant le vol (le 9 vers 10:00), sur airfrance.fr ou l'appli. Choisir les sièges." },
     { icone: "✈️", date: "2026-12-19", titre: "Enregistrement en ligne du vol retour AF157", detail: "Vol AF157 du 20 déc. à 11:55 : ouvert 30 h avant, soit le 19 déc. à partir de 05:55 heure de Thaïlande (le 18 à 23:55 heure de Paris). Sur airfrance.fr ou l'appli, avant de quitter Koh Yao Yai. Choisir les sièges et garder les cartes d'embarquement sur le téléphone." },
-    { icone: "🚐", date: "2026-12-13", titre: "Réserver le transfert Khao Sok → Railay", detail: "Départ de l'hôtel à 10:00 : environ 2 h de voiture jusqu'à l'embarcadère, puis environ 40 min de bateau jusqu'à Railay." },
     { icone: "🚤", date: "2026-12-16", titre: "Réserver le bateau Railay → Koh Yao Yai", detail: "Voir le point à vérifier : transfert de l'hôtel ou speedboat partagé." },
     { icone: "🚤", date: "2026-12-19", titre: "Réserver le retour Koh Yao Yai → Phuket", detail: "Demander à Koh Yao Yai Village : speedboat jusqu'à Phuket et taxi jusqu'au Himaphan Boutique Resort, à côté de l'aéroport." },
     { icone: "🏝️", date: "2026-12-18", titre: "Excursion dans la baie de Phang Nga", detail: "À réserver avec l'hôtel en arrivant à Koh Yao Yai (îles Hong, James Bond Island, Koh Panyee selon l'excursion)." },
@@ -343,6 +341,7 @@ const TRIP = {
       },
     ],
     transports: [
+      { titre: "Voiture Khao Sok → Ao Nang, puis bateau jusqu'à Railay", date: "2026-12-13", heure: "10:00", statut: "Réservé", detail: "Départ du Magical Mountain View Resort à 10:00, environ 2 h de route jusqu'à Ao Nang, puis environ 40 min de bateau jusqu'à Railay (arrivée vers 12:40).", lieu: "Ao Nang Beach, Krabi" },
       { titre: "Minivan aéroport de Phuket → Magical Mountain View Resort", date: "2026-12-11", heure: "09:25", statut: "Payé", detail: "Prise en charge à l'aéroport de Phuket après le vol AF156 (atterrissage 09:25), environ 2 h 30 à 3 h de route jusqu'à Khao Sok.", note: "Après les bagages, sortir par la porte 2 (Exit door 2, dehors) : le chauffeur attend avec une pancarte à notre nom. Sinon, appeler ou écrire sur WhatsApp à Jum, du resort.", tel: "+66954245381", whatsapp: "+66954245381" },
     ],
     activites: [
