@@ -246,7 +246,7 @@ section > .section-head { margin-top: 0; }
 }
 .tl-body { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; box-shadow: var(--shadow); min-width: 0; }
 .tl-title { font-weight: 700; }
-.tl-note { color: var(--muted); font-size: .88rem; margin-top: 2px; }
+.tl-note { color: var(--muted); font-size: .88rem; margin-top: 2px; white-space: pre-line; }
 .empty-day { text-align: center; font-size: 3rem; padding: 40px 0 10px; }
 .empty-day p { font-size: 1rem; color: var(--muted); margin: 8px 0 0; }
 .day-nav { display: flex; justify-content: space-between; gap: 10px; margin-top: 8px; }
