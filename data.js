@@ -14,7 +14,6 @@ const TRIP = {
   // Rappels affichés en haut de toutes les pages entre "du" et "au" (inclus).
   // tache : titre d'une tâche de aFaire ; quand elle passe à fait: true, le rappel disparaît.
   rappels: [
-    { du: "2026-12-01", au: "2026-12-10", texte: "🛂 Le 8 décembre : remplir la carte d'arrivée TDAC, une par personne", tache: "Carte d'arrivée en ligne (TDAC)" },
     { du: "2026-12-17", au: "2026-12-20", texte: "✈️ Vol retour AF157 : enregistrement en ligne le 19 déc. à partir de 05:55 (heure de Thaïlande)", tache: "Enregistrement en ligne du vol retour AF157" },
   ],
   bandeau: "Programme en cours de préparation : certains transferts et excursions ne sont pas encore réservés (voir l'onglet À faire).",
@@ -89,6 +88,7 @@ const TRIP = {
         { heure: "12:00", titre: "Bateau Ao Nang → Railay", type: "bateau", note: "✅ Réservé. Environ 40 min, arrivée vers 12:40. Les bateaux d'Ao Nang arrivent en général sur la plage de Railay West : on descend souvent les pieds dans l'eau avec les valises. Garder téléphones et papiers dans la pochette étanche" },
         { heure: "12:45", titre: "Arrivée à Railay et déjeuner", type: "repas", note: "Les chambres sont prêtes à partir de 14:00 : déposer les valises à la réception du Railay Phutawan Resort et déjeuner en attendant" },
         { heure: "14:00", titre: "Installation au Railay Phutawan Resort", type: "hotel", note: "L'hôtel est sur la colline entre les deux plages : environ 10 min à pied de Railay West et 5 à 7 min de Railay East", lieu: "Railay Phutawan Resort, 516 Moo 2, Railay Beach, Ao Nang, Krabi", gps: [8.0149, 98.8416] },
+        { titre: "Activités plage", type: "plage", note: "Baignade et farniente à Railay : Railay West, à environ 10 min à pied de l'hôtel, ou Phra Nang, la plus belle, au pied des falaises" },
         { heure: "18:00", titre: "Coucher de soleil sur la plage de Railay West", type: "plage", note: "Le soleil se couche vers 18:10, derrière les îles", lieu: "Railay West Beach", gps: [8.0118, 98.8372] },
         { titre: "Dîner à Railay", type: "repas" },
       ],
@@ -188,10 +188,6 @@ const TRIP = {
 
   // Choses à faire avant ou pendant le voyage
   aFaire: [
-    { icone: "🛂", date: "2026-12-08", titre: "Carte d'arrivée en ligne (TDAC)", detail: "À faire le 8 décembre : obligatoire pour entrer en Thaïlande, un formulaire par personne, accepté seulement dans les 3 jours avant l'arrivée (pas avant le 8 déc.). Gratuit, uniquement sur le site officiel tdac.immigration.go.th : attention aux faux sites payants. Pour remplir : Nationality → « FRA : FRENCH » ; Country of Residence → « FRA : FRENCH REPUBLIC » ; City/State of Residence → la région où l'on habite. Garder le QR code reçu sur le téléphone." },
-    { icone: "🏦", date: "2026-12-07", titre: "Prévenir la banque du voyage à l'étranger", detail: "Signaler le séjour en Thaïlande du 10 au 20 déc. (dans l'appli ou auprès du conseiller) pour éviter un blocage de carte. En profiter pour vérifier les plafonds de paiement et de retrait à l'étranger, et les frais par retrait." },
-    { icone: "📱", date: "2026-12-08", titre: "Prendre un forfait téléphone pour la Thaïlande", detail: "La Thaïlande est hors de l'Union européenne : sans option, l'internet mobile coûte très cher. Au choix : option internationale chez son opérateur, eSIM à installer avant le départ, ou carte SIM thaïe à l'aéroport de Phuket (passeport demandé). Vérifier avant que le téléphone accepte les eSIM ou une autre carte SIM." },
-    { icone: "✈️", date: "2026-12-09", titre: "Enregistrement en ligne du vol aller AF156", detail: "Vol AF156 du 10 déc. : ouvert 30 h avant le vol (le 9 vers 10:00), sur airfrance.fr ou l'appli. Choisir les sièges." },
     { icone: "✈️", date: "2026-12-19", titre: "Enregistrement en ligne du vol retour AF157", detail: "Vol AF157 du 20 déc. à 11:55 : ouvert 30 h avant, soit le 19 déc. à partir de 05:55 heure de Thaïlande (le 18 à 23:55 heure de Paris). Sur airfrance.fr ou l'appli, avant de quitter Koh Yao Yai. Choisir les sièges et garder les cartes d'embarquement sur le téléphone." },
     { icone: "🚤", date: "2026-12-16", titre: "Réserver le bateau Railay → Koh Yao Yai", detail: "Voir le point à vérifier : transfert de l'hôtel ou speedboat partagé." },
     { icone: "🚤", date: "2026-12-19", titre: "Réserver le retour Koh Yao Yai → Phuket", detail: "Demander à Koh Yao Yai Village : speedboat jusqu'à Phuket et taxi jusqu'au Himaphan Boutique Resort, à côté de l'aéroport." },
