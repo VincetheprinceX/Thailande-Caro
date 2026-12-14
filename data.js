@@ -101,7 +101,9 @@ const TRIP = {
       activites: [
         { heure: "09:00", titre: "Matinée à la plage de Phra Nang", type: "plage", note: "À pied depuis Railay East par le chemin au pied des falaises (environ 15 min). Sable blanc, falaises et grotte de la princesse au bout de la plage", lieu: "Phra Nang Beach, Krabi" },
         { titre: "Déjeuner", type: "repas" },
-        { titre: "Après-midi : kayak le long des falaises ou massage thaï", type: "spa", note: "Kayaks à louer sur la plage de Railay West. Pour les plus sportifs seulement : le point de vue et le lagon de Railay, une montée très raide avec des cordes (chaussures fermées)" },
+        { titre: "Kayak", type: "bateau", note: "L'après-midi, le long des falaises" },
+        { titre: "Retour à l'hôtel et piscine", type: "hotel" },
+        { heure: "17:30", titre: "Balade dans le centre de Railay", type: "visite", note: "Les petites rues entre Railay East et Railay West : restaurants, bars et boutiques" },
         { titre: "Coucher de soleil et dîner", type: "repas" },
       ],
     },
