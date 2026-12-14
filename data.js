@@ -111,7 +111,7 @@ const TRIP = {
       titre: "Excursion aux îles Hong",
       activites: [
         { heure: "08:30", titre: "Excursion aux îles Hong, de 08:30 à 15:00", type: "bateau", note: "✅ Réservée. Rendez-vous à l'accueil de l'hôtel à 08:30, retour vers 15:00.\n\nAu programme : l'archipel de Hong, dans la baie de Phang Nga :\n• Koh Pakbia, petite île et sa plage\n• Koh Hong, plage aux eaux turquoise\n• Le point de vue à 360° sur l'archipel\n• Koh Lao Lading, plage au pied des falaises\n• Hong Lagoon, le lagon caché entre les falaises\n\nEntrée du parc national non comprise : à payer sur place, prévoir du liquide.\nÀ emporter : maillot de bain, serviette, crème solaire, chapeau, lunettes de soleil, sandales qui vont dans l'eau, pochette étanche." },
-        { titre: "Déjeuner", type: "repas" },
+        { titre: "Déjeuner pendant l'excursion", type: "repas", note: "Compris dans l'excursion" },
         { heure: "15:00", titre: "Fin d'après-midi : piscine et repos", type: "hotel", note: "Après le retour de l'excursion" },
         { titre: "Dernière soirée à Railay", type: "soiree" },
       ],
@@ -342,7 +342,7 @@ const TRIP = {
       { titre: "Minivan aéroport de Phuket → Magical Mountain View Resort", date: "2026-12-11", heure: "09:25", statut: "Payé", detail: "Prise en charge à l'aéroport de Phuket après le vol AF156 (atterrissage 09:25), environ 2 h 30 à 3 h de route jusqu'à Khao Sok.", note: "Après les bagages, sortir par la porte 2 (Exit door 2, dehors) : le chauffeur attend avec une pancarte à notre nom. Sinon, appeler ou écrire sur WhatsApp à Jum, du resort.", tel: "+66954245381", whatsapp: "+66954245381" },
     ],
     activites: [
-      { titre: "Excursion aux îles Hong", date: "2026-12-15", heure: "08:30", statut: "Réservé", detail: "Rendez-vous à l'accueil du Railay Phutawan Resort à 08:30, retour vers 15:00. Koh Pakbia, Koh Hong, point de vue à 360°, Koh Lao Lading et Hong Lagoon.", alerte: "Entrée du parc national non comprise : à payer sur place en liquide." },
+      { titre: "Excursion aux îles Hong", date: "2026-12-15", heure: "08:30", statut: "Réservé", detail: "Rendez-vous à l'accueil du Railay Phutawan Resort à 08:30, retour vers 15:00. Koh Pakbia, Koh Hong, point de vue à 360°, Koh Lao Lading et Hong Lagoon. Déjeuner compris.", alerte: "Entrée du parc national non comprise : à payer sur place en liquide." },
       { titre: "Excursion au lac Cheow Lan (bateau partagé)", date: "2026-12-12", heure: "08:45", statut: "Payé", detail: "« 1 Day Lake Tour – Diamond Cave » (bateau partagé), pour 4. Prise en charge à l'hôtel entre 08:45 et 09:15, retour entre 17:00 et 17:30. 2 000 THB par personne, déjà payé.", alerte: "À payer sur place en liquide : entrée du parc national, 340 THB par personne (1 360 THB pour 4), plus 20 THB par personne pour l'embarcadère.", lieu: "Ratchaprapha Dam, Cheow Lan Lake", tel: "+66954245381", whatsapp: "+66954245381" },
     ],
   },
