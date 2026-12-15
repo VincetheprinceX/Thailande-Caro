@@ -102,7 +102,8 @@ const TRIP = {
         { titre: "Kayak", type: "bateau", note: "L'après-midi, le long des falaises" },
         { titre: "Retour à l'hôtel et piscine", type: "hotel" },
         { heure: "17:30", titre: "Balade dans le centre de Railay", type: "visite", note: "Les petites rues entre Railay East et Railay West : restaurants, bars et boutiques" },
-        { titre: "Coucher de soleil et dîner", type: "repas" },
+        { titre: "Coucher de soleil", type: "plage" },
+        { titre: "Dîner au restaurant Mangrove", type: "repas" },
       ],
     },
     {
