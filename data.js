@@ -114,8 +114,7 @@ const TRIP = {
         { titre: "Déjeuner pendant l'excursion", type: "repas", note: "Compris dans l'excursion" },
         { heure: "16:00", titre: "Retour à l'hôtel", type: "hotel" },
         { heure: "18:00", titre: "Massage", type: "spa" },
-        { titre: "Dernier dîner au restaurant à Railay", type: "repas" },
-        { titre: "Soirée à l'hôtel", type: "hotel" },
+        { titre: "Dernier dîner au restaurant de l'hôtel", type: "repas", note: "Au Railay Phutawan Resort" },
       ],
     },
     {
