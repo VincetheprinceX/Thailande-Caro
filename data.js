@@ -126,9 +126,9 @@ const TRIP = {
       activites: [
         { heure: "07:00", titre: "Piscine", type: "hotel" },
         { titre: "Plage de Phra Nang", type: "plage", lieu: "Phra Nang Beach, Krabi" },
-        { heure: "11:30", titre: "Check-out du Railay Phutawan Resort", type: "hotel", note: "Au plus tard" },
         { heure: "12:00", titre: "Massage", type: "spa" },
-        { heure: "13:40", titre: "Bateau et tuk-tuk Railay → Koh Yao Yai", type: "bateau", note: "Départ du port à 13:40, environ 1 h 30 de trajet en bateau puis en tuk-tuk jusqu'à l'hôtel : arrivée vers 15:10" },
+        { heure: "13:00", titre: "Check-out du Railay Phutawan Resort", type: "hotel" },
+        { heure: "13:40", titre: "Bateau et tuk-tuk Railay → Koh Yao Yai", type: "bateau", note: "✅ Réservé. Départ du port à 13:40, environ 1 h 30 de trajet en bateau puis en tuk-tuk jusqu'à l'hôtel : arrivée vers 15:10" },
         { heure: "15:10", titre: "Arrivée et installation au Koh Yao Yai Village", type: "hotel", note: "Arrivée vers 15:10 (accueil de 14:00 à 18:00). Plage de l'hôtel face à la baie de Phang Nga et ses pitons", lieu: "Koh Yao Yai Village, 78 Moo 4, Koh Yao Yai, Phang Nga", gps: [8.0321, 98.6020] },
         { titre: "Plage de l'hôtel et baignade", type: "plage" },
         { titre: "Dîner au resort", type: "repas" },
@@ -190,13 +190,11 @@ const TRIP = {
 
   // Points à vérifier / questions en suspens
   aVerifier: [
-    { icone: "🚤", date: "2026-12-16", titre: "Trajet Railay → Koh Yao Yai", detail: "Demander à Koh Yao Yai Village s'ils organisent le transfert depuis Railay (bateau + taxi sur l'île), sinon prendre un speedboat partagé Railay East → Klong Hia. Arrivée à l'hôtel avant 18:00." },
   ],
 
   // Choses à faire avant ou pendant le voyage
   aFaire: [
     { icone: "✈️", date: "2026-12-19", titre: "Enregistrement en ligne du vol retour AF157", detail: "Vol AF157 du 20 déc. à 11:55 : ouvert 30 h avant, soit le 19 déc. à partir de 05:55 heure de Thaïlande (le 18 à 23:55 heure de Paris). Sur airfrance.fr ou l'appli, avant de quitter Koh Yao Yai. Choisir les sièges et garder les cartes d'embarquement sur le téléphone." },
-    { icone: "🚤", date: "2026-12-16", titre: "Réserver le bateau Railay → Koh Yao Yai", detail: "Voir le point à vérifier : transfert de l'hôtel ou speedboat partagé." },
     { icone: "🚤", date: "2026-12-19", titre: "Réserver le retour Koh Yao Yai → Phuket", detail: "Demander à Koh Yao Yai Village : speedboat jusqu'à Phuket et taxi jusqu'au Himaphan Boutique Resort, à côté de l'aéroport." },
     { icone: "🏝️", date: "2026-12-18", titre: "Excursion dans la baie de Phang Nga", detail: "À réserver avec l'hôtel en arrivant à Koh Yao Yai (îles Hong, James Bond Island, Koh Panyee selon l'excursion)." },
   ],
@@ -344,6 +342,7 @@ const TRIP = {
       },
     ],
     transports: [
+      { titre: "Bateau et tuk-tuk Railay → Koh Yao Yai Village", date: "2026-12-16", heure: "13:40", statut: "Réservé", detail: "Départ du port de Railay à 13:40, environ 1 h 30 de trajet en bateau puis en tuk-tuk jusqu'à l'hôtel (arrivée vers 15:10)." },
       { titre: "Voiture Khao Sok → Ao Nang, puis bateau jusqu'à Railay", date: "2026-12-13", heure: "10:00", statut: "Réservé", detail: "Départ du Magical Mountain View Resort à 10:00, environ 2 h de route jusqu'à Ao Nang, puis environ 40 min de bateau jusqu'à Railay (arrivée vers 12:40).", lieu: "Ao Nang Beach, Krabi" },
       { titre: "Minivan aéroport de Phuket → Magical Mountain View Resort", date: "2026-12-11", heure: "09:25", statut: "Payé", detail: "Prise en charge à l'aéroport de Phuket après le vol AF156 (atterrissage 09:25), environ 2 h 30 à 3 h de route jusqu'à Khao Sok.", note: "Après les bagages, sortir par la porte 2 (Exit door 2, dehors) : le chauffeur attend avec une pancarte à notre nom. Sinon, appeler ou écrire sur WhatsApp à Jum, du resort.", tel: "+66954245381", whatsapp: "+66954245381" },
     ],
