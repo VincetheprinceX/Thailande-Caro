@@ -138,10 +138,13 @@ const TRIP = {
       ville: "Koh Yao Yai",
       titre: "Koh Yao Yai, au calme",
       activites: [
-        { titre: "Matin : plage, piscine et kayak", type: "plage", note: "Côté est de l'île : le soleil se lève sur les pitons de la baie" },
-        { titre: "Déjeuner", type: "repas" },
-        { titre: "Après-midi : tour de l'île", type: "visite", note: "En songthaew (taxi collectif) ou en scooter. Rizières, hévéas, villages de pêcheurs. La plage de Laem Had au nord, avec son banc de sable à marée basse", lieu: "Laem Had Beach, Koh Yao Yai", gps: [8.0676, 98.5922] },
-        { titre: "Dîner", type: "repas" },
+        { heure: "08:00", titre: "Piscine", type: "hotel" },
+        { heure: "09:00", titre: "Petit-déjeuner", type: "repas", note: "Au resort" },
+        { heure: "10:25", titre: "Départ pour la plage de Laem Had", type: "plage", note: "Au nord de l'île, avec son banc de sable à marée basse", lieu: "Laem Had Beach, Koh Yao Yai", gps: [8.0676, 98.5922] },
+        { titre: "Canoë-kayak et paddle", type: "bateau", note: "L'après-midi" },
+        { titre: "Piscine", type: "hotel" },
+        { titre: "Massage", type: "spa" },
+        { titre: "Dîner au restaurant de fruits de mer de l'hôtel", type: "repas" },
       ],
     },
     {
