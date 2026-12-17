@@ -124,12 +124,13 @@ const TRIP = {
       activites: [
         { heure: "07:00", titre: "Piscine", type: "hotel" },
         { titre: "Plage de Phra Nang", type: "plage", lieu: "Phra Nang Beach, Krabi" },
-        { heure: "12:00", titre: "Massage", type: "spa" },
+        { heure: "12:00", titre: "Balade au village", type: "visite" },
         { heure: "13:00", titre: "Check-out du Railay Phutawan Resort", type: "hotel" },
         { heure: "13:40", titre: "Bateau et tuk-tuk Railay → Koh Yao Yai", type: "bateau", note: "✅ Réservé. Départ du port à 13:40, environ 1 h 30 de trajet en bateau puis en tuk-tuk jusqu'à l'hôtel : arrivée vers 15:10" },
         { heure: "15:10", titre: "Arrivée et installation au Koh Yao Yai Village", type: "hotel", note: "Arrivée vers 15:10 (accueil de 14:00 à 18:00). Plage de l'hôtel face à la baie de Phang Nga et ses pitons", lieu: "Koh Yao Yai Village, 78 Moo 4, Koh Yao Yai, Phang Nga", gps: [8.0321, 98.6020] },
         { titre: "Plage de l'hôtel et baignade", type: "plage" },
-        { titre: "Dîner au resort", type: "repas" },
+        { titre: "Piscine", type: "hotel" },
+        { titre: "Dîner au restaurant de fruits de mer de l'hôtel", type: "repas" },
       ],
     },
     {
