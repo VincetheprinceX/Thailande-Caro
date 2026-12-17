@@ -140,7 +140,7 @@ const TRIP = {
       activites: [
         { heure: "08:00", titre: "Piscine", type: "hotel" },
         { heure: "09:00", titre: "Petit-déjeuner", type: "repas", note: "Au resort" },
-        { heure: "10:25", titre: "Départ pour la plage de Laem Had", type: "plage", note: "Au nord de l'île, avec son banc de sable à marée basse", lieu: "Laem Had Beach, Koh Yao Yai", gps: [8.0676, 98.5922] },
+        { heure: "10:25", titre: "Départ pour la plage de Laem Haad", type: "plage", note: "Au nord de l'île, avec son banc de sable à marée basse", lieu: "Laem Haad Beach, Koh Yao Yai", gps: [8.0676, 98.5922] },
         { titre: "Canoë-kayak et paddle", type: "bateau", note: "L'après-midi" },
         { titre: "Piscine", type: "hotel" },
         { titre: "Massage", type: "spa" },
@@ -152,7 +152,7 @@ const TRIP = {
       ville: "Koh Yao Yai",
       titre: "En longtail boat autour de l'île",
       activites: [
-        { heure: "09:00", titre: "Excursion privée en longtail boat, de 09:00 à 14:00", type: "bateau", note: "✅ « Big Trees trip », bateau privé. Départ à 09:00, retour à 14:00.\n\nAu programme :\n• Big Trees\n• Koh Kudu Yai\n• Koh Roi (Hong / Bat cave)\n• Koh Nok\n• Laem Had Beach" },
+        { heure: "09:00", titre: "Excursion privée en longtail boat, de 09:00 à 14:00", type: "bateau", note: "✅ « Big Trees trip », bateau privé. Départ à 09:00, retour à 14:00.\n\nAu programme :\n• Big Trees\n• Koh Kudu Yai\n• Koh Roi (Hong / Bat cave)\n• Koh Nok\n• Laem Haad Beach" },
         { titre: "Fin de journée au resort", type: "hotel" },
         { titre: "Dernière soirée sur l'île", type: "soiree" },
       ],
@@ -348,7 +348,7 @@ const TRIP = {
       { titre: "Minivan aéroport de Phuket → Magical Mountain View Resort", date: "2026-12-11", heure: "09:25", statut: "Payé", detail: "Prise en charge à l'aéroport de Phuket après le vol AF156 (atterrissage 09:25), environ 2 h 30 à 3 h de route jusqu'à Khao Sok.", note: "Après les bagages, sortir par la porte 2 (Exit door 2, dehors) : le chauffeur attend avec une pancarte à notre nom. Sinon, appeler ou écrire sur WhatsApp à Jum, du resort.", tel: "+66954245381", whatsapp: "+66954245381" },
     ],
     activites: [
-      { titre: "Excursion privée en longtail boat (Big Trees trip)", date: "2026-12-18", heure: "09:00", statut: "Réservé", detail: "Bateau privé, retour à 14:00. Big Trees, Koh Kudu Yai, Koh Roi (Hong / Bat cave), Koh Nok et Laem Had Beach." },
+      { titre: "Excursion privée en longtail boat (Big Trees trip)", date: "2026-12-18", heure: "09:00", statut: "Réservé", detail: "Bateau privé, retour à 14:00. Big Trees, Koh Kudu Yai, Koh Roi (Hong / Bat cave), Koh Nok et Laem Haad Beach." },
       { titre: "Excursion aux îles Hong", date: "2026-12-15", heure: "08:30", statut: "Réservé", detail: "Rendez-vous à l'accueil du Railay Phutawan Resort à 08:30, retour à 16:00. Koh Pakbia, Koh Hong, point de vue à 360°, Koh Lao Lading et Hong Lagoon. Déjeuner compris.", alerte: "Entrée du parc national non comprise : à payer sur place en liquide." },
       { titre: "Excursion au lac Cheow Lan (bateau partagé)", date: "2026-12-12", heure: "08:45", statut: "Payé", detail: "« 1 Day Lake Tour – Diamond Cave » (bateau partagé), pour 4. Prise en charge à l'hôtel entre 08:45 et 09:15, retour entre 17:00 et 17:30. 2 000 THB par personne, déjà payé.", alerte: "À payer sur place en liquide : entrée du parc national, 340 THB par personne (1 360 THB pour 4), plus 20 THB par personne pour l'embarcadère.", lieu: "Ratchaprapha Dam, Cheow Lan Lake", tel: "+66954245381", whatsapp: "+66954245381" },
     ],
