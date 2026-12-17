@@ -144,7 +144,7 @@ const TRIP = {
         { titre: "Canoë-kayak et paddle", type: "bateau", note: "L'après-midi" },
         { titre: "Piscine", type: "hotel" },
         { titre: "Massage", type: "spa" },
-        { titre: "Dîner au restaurant de fruits de mer de l'hôtel", type: "repas" },
+        { heure: "20:00", titre: "Dîner au restaurant de fruits de mer de l'hôtel", type: "repas" },
       ],
     },
     {
