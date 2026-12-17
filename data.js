@@ -150,9 +150,9 @@ const TRIP = {
     {
       date: "2026-12-18",
       ville: "Koh Yao Yai",
-      titre: "La baie de Phang Nga",
+      titre: "En longtail boat autour de l'île",
       activites: [
-        { titre: "Excursion en bateau dans la baie de Phang Nga", type: "bateau", note: "⚠️ À réserver (à l'hôtel). Koh Yao Yai est au milieu de la baie : départ de l'île. Selon l'excursion : îles Hong et leurs lagons en kayak, l'île de James Bond, le village sur pilotis de Koh Panyee", lieu: "Koh Panyee, Phang Nga", gps: [8.3359, 98.5029] },
+        { heure: "09:00", titre: "Excursion privée en longtail boat, de 09:00 à 14:00", type: "bateau", note: "✅ « Big Trees trip », bateau privé. Départ à 09:00, retour à 14:00.\n\nAu programme :\n• Big Trees\n• Koh Kudu Yai\n• Koh Roi (Hong / Bat cave)\n• Koh Nok\n• Laem Had Beach" },
         { titre: "Fin de journée au resort", type: "hotel" },
         { titre: "Dernière soirée sur l'île", type: "soiree" },
       ],
@@ -198,7 +198,6 @@ const TRIP = {
   aFaire: [
     { icone: "✈️", date: "2026-12-19", titre: "Enregistrement en ligne du vol retour AF157", detail: "Vol AF157 du 20 déc. à 11:55 : ouvert 30 h avant, soit le 19 déc. à partir de 05:55 heure de Thaïlande (le 18 à 23:55 heure de Paris). Sur airfrance.fr ou l'appli, avant de quitter Koh Yao Yai. Choisir les sièges et garder les cartes d'embarquement sur le téléphone." },
     { icone: "🚤", date: "2026-12-19", titre: "Réserver le retour Koh Yao Yai → Phuket", detail: "Demander à Koh Yao Yai Village : speedboat jusqu'à Phuket et taxi jusqu'au Himaphan Boutique Resort, à côté de l'aéroport." },
-    { icone: "🏝️", date: "2026-12-18", titre: "Excursion dans la baie de Phang Nga", detail: "À réserver avec l'hôtel en arrivant à Koh Yao Yai (îles Hong, James Bond Island, Koh Panyee selon l'excursion)." },
   ],
 
   // Bingo des saveurs (accueil) : 16 cases, 4 × 4, cochées sur le téléphone de chacun
@@ -349,6 +348,7 @@ const TRIP = {
       { titre: "Minivan aéroport de Phuket → Magical Mountain View Resort", date: "2026-12-11", heure: "09:25", statut: "Payé", detail: "Prise en charge à l'aéroport de Phuket après le vol AF156 (atterrissage 09:25), environ 2 h 30 à 3 h de route jusqu'à Khao Sok.", note: "Après les bagages, sortir par la porte 2 (Exit door 2, dehors) : le chauffeur attend avec une pancarte à notre nom. Sinon, appeler ou écrire sur WhatsApp à Jum, du resort.", tel: "+66954245381", whatsapp: "+66954245381" },
     ],
     activites: [
+      { titre: "Excursion privée en longtail boat (Big Trees trip)", date: "2026-12-18", heure: "09:00", statut: "Réservé", detail: "Bateau privé, retour à 14:00. Big Trees, Koh Kudu Yai, Koh Roi (Hong / Bat cave), Koh Nok et Laem Had Beach." },
       { titre: "Excursion aux îles Hong", date: "2026-12-15", heure: "08:30", statut: "Réservé", detail: "Rendez-vous à l'accueil du Railay Phutawan Resort à 08:30, retour à 16:00. Koh Pakbia, Koh Hong, point de vue à 360°, Koh Lao Lading et Hong Lagoon. Déjeuner compris.", alerte: "Entrée du parc national non comprise : à payer sur place en liquide." },
       { titre: "Excursion au lac Cheow Lan (bateau partagé)", date: "2026-12-12", heure: "08:45", statut: "Payé", detail: "« 1 Day Lake Tour – Diamond Cave » (bateau partagé), pour 4. Prise en charge à l'hôtel entre 08:45 et 09:15, retour entre 17:00 et 17:30. 2 000 THB par personne, déjà payé.", alerte: "À payer sur place en liquide : entrée du parc national, 340 THB par personne (1 360 THB pour 4), plus 20 THB par personne pour l'embarcadère.", lieu: "Ratchaprapha Dam, Cheow Lan Lake", tel: "+66954245381", whatsapp: "+66954245381" },
     ],
