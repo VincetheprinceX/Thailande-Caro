@@ -162,6 +162,7 @@ const TRIP = {
       ville: "Koh Yao Yai → Phuket",
       titre: "Retour à Phuket · Nai Yang",
       activites: [
+        { titre: "Matinée à la piscine", type: "hotel", note: "Au Koh Yao Yai Village" },
         { titre: "Check-out du Koh Yao Yai Village", type: "hotel", note: "Départ entre 8:00 et 12:00" },
         { titre: "Bateau Koh Yao Yai → Phuket, puis taxi jusqu'à l'hôtel", type: "bateau", note: "⚠️ Pas encore réservé : demander à l'hôtel. Speedboat d'environ 30 à 40 min jusqu'à Phuket (embarcadère de Bang Rong ou Ao Po), puis environ 30 min de taxi jusqu'à l'hôtel, à côté de l'aéroport" },
         { heure: "14:00", titre: "Installation au Himaphan Boutique Resort", type: "hotel", note: "Arrivée à partir de 14:00. À moins de 1 km de l'aéroport : parfait pour le vol du lendemain", lieu: "Himaphan Boutique Resort, 60/16 Soi Naiyang 16, Sakhu, Thalang, Phuket", gps: [8.1010, 98.3050] },
