@@ -16,7 +16,7 @@ const TRIP = {
   rappels: [
     { du: "2026-12-17", au: "2026-12-20", texte: "✈️ Vol retour AF157 : enregistrement en ligne le 19 déc. à partir de 05:55 (heure de Thaïlande)", tache: "Enregistrement en ligne du vol retour AF157" },
   ],
-  bandeau: "Programme en cours de préparation : certains transferts et excursions ne sont pas encore réservés (voir l'onglet À faire).",
+  bandeau: "",
 
   debut: "2026-12-10",
   fin: "2026-12-20",
@@ -164,7 +164,7 @@ const TRIP = {
       activites: [
         { titre: "Matinée à la piscine", type: "hotel", note: "Au Koh Yao Yai Village" },
         { titre: "Check-out du Koh Yao Yai Village", type: "hotel", note: "Départ entre 8:00 et 12:00" },
-        { titre: "Bateau Koh Yao Yai → Phuket, puis taxi jusqu'à l'hôtel", type: "bateau", note: "⚠️ Pas encore réservé : demander à l'hôtel. Speedboat d'environ 30 à 40 min jusqu'à Phuket (embarcadère de Bang Rong ou Ao Po), puis environ 30 min de taxi jusqu'à l'hôtel, à côté de l'aéroport" },
+        { titre: "Bateau Koh Yao Yai → Phuket, puis taxi jusqu'à l'hôtel", type: "bateau", note: "✅ Réservé. Speedboat d'environ 30 à 40 min jusqu'à Phuket (embarcadère de Bang Rong ou Ao Po), puis environ 30 min de taxi jusqu'à l'hôtel, à côté de l'aéroport" },
         { heure: "14:00", titre: "Installation au Himaphan Boutique Resort", type: "hotel", note: "Arrivée à partir de 14:00. À moins de 1 km de l'aéroport : parfait pour le vol du lendemain", lieu: "Himaphan Boutique Resort, 60/16 Soi Naiyang 16, Sakhu, Thalang, Phuket", gps: [8.1010, 98.3050] },
         { heure: "17:00", titre: "Massages", type: "spa" },
         { titre: "Boutiques", type: "visite" },
@@ -199,7 +199,7 @@ const TRIP = {
   // Choses à faire avant ou pendant le voyage
   aFaire: [
     { icone: "✈️", date: "2026-12-19", fait: true, titre: "Enregistrement en ligne du vol retour AF157", detail: "Vol AF157 du 20 déc. à 11:55 : ouvert 30 h avant, soit le 19 déc. à partir de 05:55 heure de Thaïlande (le 18 à 23:55 heure de Paris). Sur airfrance.fr ou l'appli, avant de quitter Koh Yao Yai. Choisir les sièges et garder les cartes d'embarquement sur le téléphone." },
-    { icone: "🚤", date: "2026-12-19", titre: "Réserver le retour Koh Yao Yai → Phuket", detail: "Demander à Koh Yao Yai Village : speedboat jusqu'à Phuket et taxi jusqu'au Himaphan Boutique Resort, à côté de l'aéroport." },
+    { icone: "🚤", date: "2026-12-19", fait: true, titre: "Réserver le retour Koh Yao Yai → Phuket", detail: "Demander à Koh Yao Yai Village : speedboat jusqu'à Phuket et taxi jusqu'au Himaphan Boutique Resort, à côté de l'aéroport." },
   ],
 
   // Bingo des saveurs (accueil) : 16 cases, 4 × 4, cochées sur le téléphone de chacun
@@ -345,6 +345,7 @@ const TRIP = {
       },
     ],
     transports: [
+      { titre: "Bateau Koh Yao Yai → Phuket, puis taxi jusqu'à l'hôtel", date: "2026-12-19", statut: "Réservé", detail: "Speedboat d'environ 30 à 40 min jusqu'à Phuket, puis environ 30 min de taxi jusqu'au Himaphan Boutique Resort, à côté de l'aéroport." },
       { titre: "Bateau et tuk-tuk Railay → Koh Yao Yai Village", date: "2026-12-16", heure: "13:40", statut: "Réservé", detail: "Départ du port de Railay à 13:40, environ 1 h 30 de trajet en bateau puis en tuk-tuk jusqu'à l'hôtel (arrivée vers 15:10)." },
       { titre: "Voiture Khao Sok → Ao Nang, puis bateau jusqu'à Railay", date: "2026-12-13", heure: "10:00", statut: "Réservé", detail: "Départ du Magical Mountain View Resort à 10:00, environ 2 h de route jusqu'à Ao Nang, puis environ 40 min de bateau jusqu'à Railay (arrivée vers 12:40).", lieu: "Ao Nang Beach, Krabi" },
       { titre: "Minivan aéroport de Phuket → Magical Mountain View Resort", date: "2026-12-11", heure: "09:25", statut: "Payé", detail: "Prise en charge à l'aéroport de Phuket après le vol AF156 (atterrissage 09:25), environ 2 h 30 à 3 h de route jusqu'à Khao Sok.", note: "Après les bagages, sortir par la porte 2 (Exit door 2, dehors) : le chauffeur attend avec une pancarte à notre nom. Sinon, appeler ou écrire sur WhatsApp à Jum, du resort.", tel: "+66954245381", whatsapp: "+66954245381" },
